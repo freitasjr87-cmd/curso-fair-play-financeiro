@@ -1,0 +1,1303 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Curso: Fair Play Financeiro (SSF)</title>
+<style>
+  :root{
+    color-scheme: light dark;
+    --blue:#1856c9; --blue-dark:#0f3f96; --blue-light:#e8eefb;
+    --green:#0a8f3c; --green-light:#e3f5e9; --green-border:#b6e6bb;
+    --red:#c62f28; --red-light:#fbebea; --red-border:#f3c6c1;
+    --amber:#a8681a; --amber-light:#fdf3e2; --amber-border:#f0d9a8;
+    --ink:#1b2030; --ink-soft:#5b6172; --line:#e2e5ec;
+    --bg:#f5f6fa; --card:#ffffff; --card-border:#c7cbd4;
+    --on-accent:#ffffff; --sidebar-w:340px;
+    --radius:14px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --blue:#6f9cf5; --blue-dark:#3f6fd8; --blue-light:rgba(111,156,245,.16);
+      --green:#4dd382; --green-light:rgba(77,211,130,.14); --green-border:rgba(77,211,130,.35);
+      --red:#f27069; --red-light:rgba(242,112,105,.14); --red-border:rgba(242,112,105,.35);
+      --amber:#e2ac4d; --amber-light:rgba(226,172,77,.14); --amber-border:rgba(226,172,77,.35);
+      --ink:#edf0f7; --ink-soft:#9aa2b6; --line:#2b3040;
+      --bg:#12141c; --card:#1a1d28; --card-border:#333949;
+    }
+  }
+  :root[data-theme="dark"]{
+    --blue:#6f9cf5; --blue-dark:#3f6fd8; --blue-light:rgba(111,156,245,.16);
+    --green:#4dd382; --green-light:rgba(77,211,130,.14); --green-border:rgba(77,211,130,.35);
+    --red:#f27069; --red-light:rgba(242,112,105,.14); --red-border:rgba(242,112,105,.35);
+    --amber:#e2ac4d; --amber-light:rgba(226,172,77,.14); --amber-border:rgba(226,172,77,.35);
+    --ink:#edf0f7; --ink-soft:#9aa2b6; --line:#2b3040;
+    --bg:#12141c; --card:#1a1d28; --card-border:#333949;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:var(--bg); color:var(--ink); line-height:1.55;
+  }
+  a{color:var(--blue);}
+  :focus-visible{outline:2px solid var(--blue); outline-offset:2px;}
+  #topbar{
+    position:sticky; top:0; z-index:50; background:var(--card);
+    border-bottom:1px solid var(--line); padding:10px 20px;
+    display:flex; align-items:center; gap:16px;
+  }
+  #topbar .brand{font-weight:800; font-size:15px; color:var(--blue); white-space:nowrap;}
+  #topbar .brand span{color:var(--ink);}
+  #progress-wrap{flex:1; display:flex; align-items:center; gap:10px;}
+  #progress-track{flex:1; height:10px; background:var(--line); border-radius:99px; overflow:hidden;}
+  #progress-fill{height:100%; width:0%; background:linear-gradient(90deg,var(--blue),var(--green)); transition:width .4s ease;}
+  #progress-label{font-size:13px; font-weight:700; color:var(--ink-soft); white-space:nowrap; min-width:96px; text-align:right; font-variant-numeric:tabular-nums;}
+  #exam-btn{
+    background:var(--blue-dark); color:var(--on-accent); border:none; border-radius:99px;
+    padding:8px 16px; font-weight:700; font-size:13px; cursor:pointer; white-space:nowrap;
+  }
+  #exam-btn:hover{filter:brightness(1.12);}
+  #layout{display:flex; align-items:flex-start;}
+  #sidebar{
+    width:var(--sidebar-w); min-width:var(--sidebar-w); position:sticky; top:53px;
+    height:calc(100vh - 53px); overflow-y:auto; background:var(--card);
+    border-right:1px solid var(--line); padding:14px 0 60px;
+  }
+  .module{margin-bottom:6px;}
+  .module-head{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:12px 18px 8px; cursor:pointer; user-select:none;
+  }
+  .module-head h3{margin:0; font-size:13px; letter-spacing:.03em; text-transform:uppercase; color:var(--ink-soft);}
+  .module-progress{font-size:12px; font-weight:700; color:var(--blue); font-variant-numeric:tabular-nums;}
+  .lesson-item{
+    display:flex; align-items:center; gap:10px; padding:9px 18px 9px 22px;
+    cursor:pointer; border-left:3px solid transparent; font-size:14.5px;
+  }
+  .lesson-item:hover{background:var(--blue-light);}
+  .lesson-item.active{background:var(--blue-light); border-left-color:var(--blue); font-weight:700;}
+  .lesson-check{
+    width:20px; height:20px; border-radius:50%; border:2px solid var(--card-border); flex:none;
+    display:flex; align-items:center; justify-content:center; font-size:12px; color:var(--on-accent);
+    background:var(--card); cursor:pointer;
+  }
+  .lesson-check.done{background:var(--green); border-color:var(--green);}
+  .lesson-title{flex:1;}
+  .lesson-mastery{font-size:11px; font-weight:800; padding:1px 6px; border-radius:99px; flex:none; font-variant-numeric:tabular-nums;}
+  .mastery-high{background:var(--green-light); color:var(--green);}
+  .mastery-mid{background:var(--amber-light); color:var(--amber);}
+  .mastery-low{background:var(--red-light); color:var(--red);}
+  .exam-sidebar-item{
+    margin:14px 18px 4px; padding:10px 12px; border-radius:10px; background:var(--blue-dark); color:var(--on-accent);
+    font-size:13.5px; font-weight:700; text-align:center; cursor:pointer;
+  }
+  .exam-sidebar-item:hover{filter:brightness(1.12);}
+  #content{flex:1; padding:32px 40px 100px; max-width:860px; margin:0 auto;}
+  .crumb{font-size:13px; color:var(--ink-soft); margin-bottom:6px; text-transform:uppercase; letter-spacing:.04em; font-weight:700;}
+  h1.lesson-title-h{font-size:30px; margin:0 0 20px; color:var(--ink); text-wrap:balance;}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:22px 26px; margin-bottom:22px;}
+  .card h2{font-size:17px; margin:0 0 12px; color:var(--blue-dark);}
+  .obj-list{margin:0; padding-left:20px;}
+  .obj-list li{margin-bottom:6px;}
+  .explain p{margin:0 0 14px; max-width:68ch;}
+  .explain p:last-child{margin-bottom:0;}
+  .explain strong{color:var(--blue-dark); background:var(--blue-light); padding:0 3px; border-radius:4px;}
+  .explain table{border-collapse:collapse; width:100%; margin:14px 0; font-size:14px;}
+  .explain th, .explain td{border:1px solid var(--line); padding:8px 10px; text-align:left;}
+  .explain th{background:var(--bg); font-weight:700;}
+  .explain code, .formula{
+    display:block; background:#0f172a; color:#7dd3fc; padding:14px 16px; border-radius:10px;
+    font-family:"SF Mono",Consolas,monospace; font-size:14px; margin:12px 0; overflow-x:auto;
+  }
+  .example-card{background:var(--green-light); border:1px solid var(--green-border);}
+  .example-card h2{color:var(--green);}
+  .tutor-note{
+    background:var(--amber-light); border:1px solid var(--amber-border); border-radius:12px;
+    padding:14px 18px; font-size:13.5px; color:var(--amber); margin-bottom:22px;
+  }
+  .tutor-note code{background:var(--card); border:1px solid var(--amber-border); padding:1px 6px; border-radius:5px; font-weight:700; color:var(--ink);}
+  .quiz-q{border:1px solid var(--line); border-radius:12px; padding:16px 18px; margin-bottom:16px; background:var(--card);}
+  .quiz-q .q-num{font-size:12px; font-weight:800; color:var(--ink-soft); text-transform:uppercase; letter-spacing:.03em;}
+  .quiz-q .q-text{font-weight:700; margin:6px 0 12px; font-size:15.5px;}
+  .q-options{display:flex; flex-direction:column; gap:8px;}
+  .q-option{
+    display:flex; align-items:center; gap:10px; padding:10px 12px; border:1px solid var(--line);
+    border-radius:10px; cursor:pointer; font-size:14.5px;
+  }
+  .q-option:hover{border-color:var(--blue);}
+  .q-option input{accent-color:var(--blue);}
+  .q-option.correct-ans{background:var(--green-light); border-color:var(--green);}
+  .q-option.wrong-ans{background:var(--red-light); border-color:var(--red);}
+  .q-short input[type=text]{
+    width:100%; padding:10px 12px; border:1px solid var(--line); border-radius:10px; font-size:14.5px;
+    font-family:inherit; background:var(--card); color:var(--ink);
+  }
+  .q-actions{margin-top:12px; display:flex; align-items:center; gap:10px; flex-wrap:wrap;}
+  .btn{
+    background:var(--blue); color:var(--on-accent); border:none; border-radius:99px; padding:9px 18px;
+    font-weight:700; font-size:13.5px; cursor:pointer;
+  }
+  .btn:hover{background:var(--blue-dark);}
+  .btn.secondary{background:var(--card); color:var(--ink); border:1px solid var(--line);}
+  .btn.secondary:hover{border-color:var(--ink);}
+  .btn:disabled{opacity:.5; cursor:default;}
+  .self-check{display:flex; gap:8px;}
+  .self-check button{
+    border-radius:99px; border:1px solid var(--line); background:var(--card); color:var(--ink);
+    padding:6px 14px; font-size:13px; cursor:pointer; font-weight:700;
+  }
+  .self-check button.sel-correct{background:var(--green); color:var(--on-accent); border-color:var(--green);}
+  .self-check button.sel-wrong{background:var(--red); color:var(--on-accent); border-color:var(--red);}
+  .reveal-box{
+    margin-top:12px; padding:12px 14px; border-radius:10px; background:var(--blue-light);
+    font-size:14px; display:none;
+  }
+  .reveal-box.show{display:block;}
+  .reveal-box .why{color:var(--ink-soft); margin-top:4px;}
+  .quiz-score-badge{
+    display:inline-block; margin-left:8px; font-size:12px; font-weight:800; padding:2px 9px; border-radius:99px;
+    font-variant-numeric:tabular-nums;
+  }
+  .lesson-nav{display:flex; justify-content:space-between; margin-top:28px; gap:12px;}
+  .home-hero{text-align:center; padding:60px 20px;}
+  .home-hero h1{font-size:34px; margin-bottom:10px; text-wrap:balance;}
+  .home-hero p{color:var(--ink-soft); font-size:16px; max-width:560px; margin:0 auto 26px;}
+  .module-cards{display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:16px; max-width:900px; margin:0 auto;}
+  .module-card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:18px 20px; text-align:left; cursor:pointer;}
+  .module-card:hover{border-color:var(--blue);}
+  .module-card h3{margin:0 0 6px; font-size:15px; color:var(--blue-dark);}
+  .module-card p{margin:0; font-size:13px; color:var(--ink-soft);}
+  .exam-summary{display:flex; gap:16px; flex-wrap:wrap; margin-bottom:20px;}
+  .exam-stat{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 20px; text-align:center; flex:1; min-width:140px;}
+  .exam-stat .num{font-size:28px; font-weight:800; font-variant-numeric:tabular-nums;}
+  .exam-stat .lbl{font-size:12.5px; color:var(--ink-soft); text-transform:uppercase; letter-spacing:.03em;}
+  .review-list{background:var(--red-light); border:1px solid var(--red-border); border-radius:12px; padding:16px 20px; margin-bottom:24px;}
+  .review-list.ok{background:var(--green-light); border-color:var(--green-border);}
+  .review-list h3{margin:0 0 10px; color:var(--red); font-size:15px;}
+  .review-list.ok h3{color:var(--green);}
+  .review-list ul{margin:0; padding-left:20px;}
+  .review-list a{font-weight:700;}
+  @media (max-width:860px){
+    #layout{flex-direction:column;}
+    #sidebar{width:100%; min-width:0; height:auto; position:relative; top:0; max-height:280px;}
+    #content{padding:22px 16px 80px;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    #progress-fill{transition:none;}
+  }
+</style>
+</head>
+<body>
+
+<div id="topbar">
+  <div class="brand" onclick="goHome()" style="cursor:pointer">⚽ <span>Fair Play Financeiro</span> · SSF</div>
+  <div id="progress-wrap">
+    <div id="progress-track"><div id="progress-fill"></div></div>
+    <div id="progress-label">0% concluído</div>
+  </div>
+  <button id="exam-btn" onclick="navigate('exam')">Prova Final 📝</button>
+</div>
+
+<div id="layout">
+  <nav id="sidebar"></nav>
+  <main id="content"></main>
+</div>
+
+<script>
+/* =========================================================================
+   CONTEÚDO DO CURSO
+   Fonte única: os artigos da wiki em wiki/FairPlayFinanceiro/*.md e a ordem
+   de wiki/index.md. Nenhum fato novo foi adicionado além do que consta lá.
+   ========================================================================= */
+const COURSE = [
+{
+  id:"mod-a", title:"Módulo A · Fundamentos",
+  blurb:"O panorama geral do SSF e quem fiscaliza as regras.",
+  lessons:[
+    {
+      id:"o-que-e-o-ssf",
+      title:"O que é o SSF",
+      objectives:[
+        "Explicar por que a CBF criou o SSF (o ciclo de endividamento do futebol brasileiro)",
+        "Listar os quatro objetivos formais do Regulamento (art. 2)",
+        "Nomear os quatro pilares do SSF e saber a quem o sistema se aplica"
+      ],
+      explanation:`
+        <p>O futebol brasileiro tem um problema crônico: os clubes historicamente gastam mais do que arrecadam, cobrindo a diferença com dívida. Segundo o diagnóstico que motivou o SSF, esse ciclo tem quatro etapas: (1) o orçamento é ignorado — existe, mas não vincula as decisões; (2) contratações são decididas caso a caso, sem visão de longo prazo; (3) cada rombo financeiro vira dívida somada à anterior, com juros; (4) o problema é empurrado para a próxima gestão, que herda um passivo ainda maior.</p>
+        <p>Os números por trás desse diagnóstico (Série A, 2025): a relação Custos/Receitas Recorrentes subiu de <strong>81% em 2021 para 108% em 2025</strong> — ou seja, os clubes já gastam 8% a mais do que arrecadam em receitas recorrentes, e só fecham a conta vendendo atleta. A dívida líquida acumulada chegou a <strong>R$ 17,3 bilhões</strong>, contra R$ 14,3 bilhões de receita bruta total (uma razão dívida/receita de 121%). E a dívida cresce a <strong>18,4% ao ano</strong>, mais rápido que os 16,0% ao ano de crescimento da receita — o descompasso que agrava o problema a cada temporada.</p>
+        <p>O <strong>SSF (Sistema de Sustentabilidade Financeira)</strong> é a resposta da CBF a esse ciclo: um conjunto de regras de regulação econômico-financeira, em vigor a partir de <strong>1º de janeiro de 2026</strong>, valendo para os clubes licenciados das <strong>Séries A, B e C</strong>. O Regulamento define quatro objetivos formais (art. 2): (1) aumentar a transparência e credibilidade das finanças; (2) promover melhor controle de custos e maior equilíbrio financeiro; (3) incentivar que os clubes operem dentro de suas realidades financeiras, desestimulando o endividamento excessivo; e (4) incentivar investimentos que contribuam para o futuro a médio e longo prazo do futebol brasileiro.</p>
+        <p>O sistema se apoia em <strong>quatro pilares</strong>: <strong>Solvência</strong> (pagar em dia), <strong>Sustentabilidade</strong> (não gastar estruturalmente mais do que se arrecada), <strong>Controle de Custos</strong> (teto de gasto com o elenco) e <strong>Endividamento</strong> (teto de dívida de curto prazo). Quem fiscaliza tudo isso é um órgão novo e autônomo chamado <strong>ANRESF</strong>.</p>
+        <p>Um princípio atravessa todo o Regulamento: a <strong>primazia da essência sobre a forma</strong> — a realidade financeira do clube prevalece sobre contratos ou estruturas artificiais desenhadas para contornar as regras. Omissão, fraude ou simulação em qualquer documentação é, por si só, uma infração autônoma grave.</p>
+      `,
+      example:{
+        title:"Exemplo resolvido: lendo o diagnóstico da crise",
+        body:`
+        <p>Pergunta: "A Série A gastou R$ 108 para cada R$ 100 de receita recorrente em 2025. Isso significa que todo clube está no vermelho?"</p>
+        <p><strong>Resolução:</strong> Não necessariamente — 108% é uma <em>média agregada</em> da Série A inteira, não de cada clube. Ela mostra que, somando todos os clubes, o gasto operacional supera a receita recorrente em 8 pontos percentuais. Isso é coberto, na prática, com receita de venda de atletas (que não é "recorrente"). É exatamente esse tipo de dependência estrutural de venda de jogador para fechar a conta que o pilar de <strong>Sustentabilidade</strong> (Resultado da Operação) tenta disciplinar — você vai estudar o mecanismo exato na Lição 4.</p>
+        `
+      },
+      quiz:[
+        {type:"mc", q:"Quantos pilares formam o SSF?", options:["Dois","Três","Quatro","Cinco"], correct:2,
+         why:"O SSF se apoia em quatro pilares: Solvência, Sustentabilidade, Controle de Custos e Endividamento."},
+        {type:"mc", q:"A partir de quando o Regulamento do SSF entra em vigor?", options:["1º de janeiro de 2025","1º de janeiro de 2026","1º de julho de 2026","1º de janeiro de 2027"], correct:1,
+         why:"O art. 125 do Regulamento fixa a entrada em vigor em 1º de janeiro de 2026."},
+        {type:"mc", q:"A quais séries do Campeonato Brasileiro o SSF se aplica?", options:["Somente à Série A","Séries A e B","Séries A, B e C","Todas as divisões, incluindo estaduais"], correct:2,
+         why:"O art. 1 do Regulamento aplica o SSF aos clubes licenciados das Séries A, B e C (a Série C com um regime simplificado, que você verá no Módulo D)."},
+        {type:"short", q:"Em uma frase, o que significa o princípio da \"primazia da essência sobre a forma\" no SSF?",
+         accept:"A realidade financeira do clube prevalece sobre contratos ou estruturas artificiais criados para mascarar a real situação financeira / contornar o Regulamento.",
+         why:"O art. 5, §3º do Regulamento veda qualquer manipulação contábil ou estruturação artificial destinada a contornar as regras — o que importa é a situação financeira real, não a forma como ela foi contabilizada."},
+        {type:"mc", q:"Qual órgão fiscaliza o cumprimento do SSF?", options:["O próprio departamento financeiro da CBF","O STJD","A ANRESF","A CVM"], correct:2,
+         why:"A ANRESF (Agência Nacional de Regulação e Sustentabilidade do Futebol) é o órgão autônomo criado especificamente para isso — você vai estudá-lo em detalhe na próxima lição."}
+      ]
+    },
+    {
+      id:"governanca-anresf",
+      title:"Governança: CBF e ANRESF",
+      objectives:[
+        "Explicar por que a fiscalização do SSF foi separada da CBF",
+        "Descrever a estrutura de duas instâncias da ANRESF (Turmas e Plenário)",
+        "Entender a regra da quarentena e por que ela existe",
+        "Saber que as decisões do Plenário são finais e não cabem a outros tribunais"
+      ],
+      explanation:`
+        <p>A CBF institui a Licença de clubes e financia toda a estrutura do SSF, mas <strong>não é quem julga</strong> se um clube está cumprindo as regras. Essa função foi deliberadamente separada e entregue a um órgão novo e autônomo: a <strong>ANRESF</strong> (Agência Nacional de Regulação e Sustentabilidade do Futebol) — vinculada administrativamente à CBF, mas com autonomia decisória e independência funcional. A lógica é a mesma de outras indústrias reguladas: separar quem organiza o campeonato de quem fiscaliza as contas.</p>
+        <p>A ANRESF é formada por uma Diretoria Colegiada de <strong>7 membros</strong> (1 Presidente + 6 Diretores) e decide em dois níveis:</p>
+        <ul>
+          <li><strong>Turmas (primeira instância)</strong> — os 6 Diretores (sem o Presidente) se dividem em 2 Turmas de 3 Diretores cada. Julgam em primeira instância os procedimentos de licenciamento e monitoramento. Quórum mínimo: 2 Diretores.</li>
+          <li><strong>Plenário (instância recursal)</strong> — os 7 membros, incluindo o Presidente. Julga recursos contra decisões das Turmas (prazo de 10 dias para recorrer), delibera sobre casos de especial relevância, e homologa acordos. Quórum mínimo: 4 membros.</li>
+        </ul>
+        <p>As decisões do Plenário são <strong>finais, definitivas, irrecorríveis e vinculantes</strong> — não cabe recurso a nenhum outro órgão ou tribunal, no Brasil ou no exterior. O Regulamento explicita que essas decisões não se submetem à jurisdição do STJD, CNRD, CBMA ou CAS.</p>
+        <p>O ponto mais relevante para a credibilidade do sistema é a blindagem contra conflito de interesse — a <strong>regra da quarentena</strong>: para ser membro da ANRESF, a pessoa precisa ter reputação ilibada e notório saber jurídico ou econômico-financeiro, e <strong>não pode ter exercido, nos últimos 24 meses, cargo de gestão executiva em qualquer clube das Séries A, B ou C</strong> (Presidência, Vice-Presidência, Conselho de Administração/Fiscal, Diretoria). Também não pode ter vínculo familiar próprio com dirigente de clube disputante.</p>
+        <p>Mandatos: membros da ANRESF são nomeados pela Diretoria da CBF para <strong>4 anos</strong>, com recondução permitida. O Presidente é eleito pelos próprios membros do Plenário, também para mandato de 4 anos.</p>
+      `,
+      example:{
+        title:"Exemplo resolvido: aplicando a regra da quarentena",
+        body:`
+        <p>Pergunta: "Um ex-diretor financeiro de um clube da Série B, que deixou o cargo há 18 meses, pode ser indicado para a ANRESF hoje?"</p>
+        <p><strong>Resolução:</strong> Não. A regra exige que a pessoa não tenha exercido cargo de gestão executiva em clube das Séries A, B ou C nos últimos <strong>24 meses</strong>. Com apenas 18 meses passados, ele ainda está dentro do período de quarentena e é inelegível para a ANRESF neste momento. Ele só se tornaria elegível 6 meses depois (ao completar os 24 meses de afastamento), desde que também cumpra os demais requisitos (reputação ilibada, notório saber, sem vínculo familiar com dirigentes de clube).</p>
+        `
+      },
+      quiz:[
+        {type:"mc", q:"Por que a fiscalização do SSF foi entregue a um órgão separado da CBF?",
+         options:["Por exigência da FIFA","Para separar quem organiza o campeonato de quem fiscaliza as contas, evitando conflito de interesse","Porque a CBF não tem estrutura para isso","Não há separação; a própria CBF julga os casos"], correct:1,
+         why:"A lógica declarada é a mesma de outras indústrias reguladas: separar organização de fiscalização confere autonomia decisória e independência funcional."},
+        {type:"mc", q:"Qual é o quórum mínimo para uma decisão do Plenário da ANRESF?", options:["2 membros","3 membros","4 membros","7 membros (todos)"], correct:2,
+         why:"O art. 19 do Regulamento fixa o quórum mínimo do Plenário em 4 dos 7 membros."},
+        {type:"mc", q:"Quanto tempo de afastamento de cargo de gestão em clube um profissional precisa ter para poder integrar a ANRESF?", options:["6 meses","12 meses","18 meses","24 meses"], correct:3,
+         why:"A regra da quarentena exige 24 meses sem ter exercido cargo de gestão executiva em clube das Séries A, B ou C."},
+        {type:"short", q:"Uma decisão do Plenário da ANRESF pode ser levada ao STJD ou ao CAS?",
+         accept:"Não — as decisões do Plenário são finais, definitivas e irrecorríveis, e não se submetem à jurisdição do STJD, CNRD, CBMA ou CAS.",
+         why:"O art. 20 e o art. 121, parágrafo único, do Regulamento deixam isso explícito: não cabe recurso a nenhum outro órgão ou tribunal, no Brasil ou no exterior."},
+        {type:"mc", q:"Quantos membros compõem a Diretoria Colegiada da ANRESF?", options:["5 (1 Presidente + 4 Diretores)","7 (1 Presidente + 6 Diretores)","9 (1 Presidente + 8 Diretores)","3 (1 Presidente + 2 Diretores)"], correct:1,
+         why:"São 7 membros: 1 Presidente e 6 Diretores, divididos (exceto o Presidente) em 2 Turmas de 3 Diretores cada."}
+      ]
+    }
+  ]
+},
+{
+  id:"mod-b", title:"Módulo B · Os Quatro Pilares",
+  blurb:"As quatro exigências financeiras que todo clube das Séries A e B precisa cumprir.",
+  lessons:[
+    {
+      id:"pilar-solvencia",
+      title:"Pilar 1: Solvência",
+      objectives:[
+        "Listar os três grupos de credores que precisam ser pagos em dia",
+        "Explicar as datas de verificação e o mecanismo de bloqueio (\"trava rápida\")",
+        "Reconhecer o que NÃO conta como atraso",
+        "Entender a regra de transição para dívidas anteriores a 2026"
+      ],
+      explanation:`
+        <p>Solvência é o pilar mais simples do SSF: a regra é apenas que o clube <strong>pague em dia</strong>. Diferente dos outros três pilares (que envolvem fórmulas e índices), a Solvência é binária — o clube está adimplente ou não está — e é o único pilar cuja infração gera <strong>bloqueio administrativo imediato</strong> (impedimento de registrar atletas), em vez de esperar o ciclo anual de apuração.</p>
+        <p>Três grupos de credores precisam ser pagos em dia:</p>
+        <ol>
+          <li><strong>Outros clubes de futebol</strong> — valores de transferências de atletas, indenização por formação e contribuições de solidariedade;</li>
+          <li><strong>Profissionais</strong> — atletas e todo o pessoal administrativo/técnico: salários, direitos de imagem, bônus, incluindo valores devidos a quem já deixou o clube;</li>
+          <li><strong>Poder público e a própria CBF</strong> — obrigações tributárias e sociais (imposto de renda, FGTS, INSS), além de sanções financeiras impostas pela ANRESF.</li>
+        </ol>
+        <p><strong>Datas de verificação</strong>: 31 de março, 31 de julho e 30 de novembro de cada temporada, olhando dívidas vencidas até 28 de fevereiro, 30 de junho e 31 de outubro, respectivamente (uma janela de carência de ~1 mês entre vencimento e cobrança).</p>
+        <p>O traço mais distintivo do pilar é a <strong>"trava rápida"</strong>: se um credor notificar a ANRESF sobre inadimplência de um valor registrado, a ANRESF intima o clube devedor a, em <strong>10 dias</strong>, comprovar a quitação ou apresentar defesa. Se não conseguir, o acesso do clube ao sistema de registros é <strong>bloqueado imediatamente</strong> — ele fica impedido de registrar novos atletas até regularizar a pendência.</p>
+        <p>Nem todo valor pendente conta como "atraso". Não conta se o clube comprovar que: (1) já foi liquidado; (2) foi formalmente prorrogado por escrito com o credor; (3) há decisão judicial/arbitral suspendendo a obrigação; ou (4) foi objeto de prorrogação formal por autoridade pública (ex.: parcelamento tributário em dia).</p>
+        <p><strong>Transição</strong>: obrigações assumidas antes de 1º de janeiro de 2026 têm até <strong>30 de novembro de 2026</strong> para serem regularizadas (fase educativa — só advertência). Já obrigações assumidas a partir de 1º de janeiro de 2026 estão em aplicação plena e imediata — sem qualquer carência.</p>
+      `,
+      example:{
+        title:"Exemplo resolvido: a trava rápida em ação",
+        body:`
+        <p>Situação: Em 15 de maio, o Atleta X denuncia à ANRESF que seu clube não pagou o salário de abril (vencido em 30/04), já registrado no sistema.</p>
+        <p><strong>Resolução passo a passo:</strong></p>
+        <ol>
+          <li>A ANRESF intima o clube devedor.</li>
+          <li>O clube tem <strong>10 dias</strong> (até 25/05) para comprovar a quitação ou apresentar defesa fundamentada sobre a inexigibilidade do débito.</li>
+          <li>Se o clube não responder, ou se a defesa não for aceita, o acesso do clube ao sistema de registro de atletas é <strong>bloqueado imediatamente</strong> — ele não consegue registrar nenhum atleta novo até regularizar a pendência ou até que o próprio atleta comunique um acordo à ANRESF.</li>
+        </ol>
+        <p>Note que isso acontece em <strong>maio</strong> — não é preciso esperar a data de verificação seguinte (31 de julho). É esse mecanismo rápido que diferencia a Solvência dos outros três pilares.</p>
+        `
+      },
+      quiz:[
+        {type:"mc", q:"Quais são os três grupos de credores cobertos pelo requisito de Solvência?",
+         options:["Bancos, fornecedores e patrocinadores","Outros clubes, profissionais (atletas/comissão técnica) e poder público/CBF","Torcedores, acionistas e a FIFA","Somente atletas e comissão técnica"], correct:1,
+         why:"O art. 44 do Regulamento cobre três frentes: outros clubes de futebol, profissionais (atletas e pessoal), e poder público mais a própria CBF."},
+        {type:"mc", q:"Em quantos dias a ANRESF intima o clube devedor a comprovar quitação, após uma denúncia de inadimplência?", options:["5 dias","10 dias","15 dias","30 dias"], correct:1,
+         why:"Os arts. 45 §3º e 46 §4º fixam o prazo de 10 dias para o clube comprovar a quitação ou apresentar defesa."},
+        {type:"mc", q:"Qual das situações abaixo NÃO é considerada \"pagamento em atraso\" pelo Regulamento?",
+         options:["Valor pago ou compensado integralmente","Valor com prazo formalmente prorrogado por escrito com o credor","Valor cuja cobrança o credor simplesmente não fez ainda","Valor com decisão judicial suspendendo a obrigação"], correct:2,
+         why:"A ausência de cobrança pelo credor NÃO constitui prorrogação de prazo — o Regulamento exige acordo formal por escrito, decisão judicial/arbitral, ou prorrogação formal por autoridade pública."},
+        {type:"short", q:"Até quando obrigações assumidas ANTES de 1º de janeiro de 2026 têm para serem regularizadas, no período de transição?",
+         accept:"Até 30 de novembro de 2026.",
+         why:"O art. 91 do Regulamento dá esse prazo de transição só para dívidas anteriores a 2026 — dívidas novas (a partir de 1º/01/2026) já estão em aplicação plena, sem carência."},
+        {type:"mc", q:"O que acontece se o acesso de um clube ao sistema de registros é bloqueado pela trava rápida?",
+         options:["O clube é rebaixado imediatamente","O clube fica impedido de registrar novos atletas até regularizar a pendência","O clube perde pontos na tabela","Nada além de uma multa"], correct:1,
+         why:"O bloqueio impede especificamente o registro de novos atletas — é um mecanismo de pressão imediata, distinto das sanções do Capítulo 5 (que você verá no Módulo E)."}
+      ]
+    },
+    {
+      id:"pilar-sustentabilidade-operacional",
+      title:"Pilar 2: Sustentabilidade Operacional",
+      objectives:[
+        "Definir o Resultado da Operação (Receitas Relevantes − Despesas Relevantes)",
+        "Explicar as duas condições de conformidade no ano isolado",
+        "Entender o regime de tolerância agregado de 3 anos e seus limites",
+        "Saber quando esse regime agregado passa a valer plenamente"
+      ],
+      explanation:`
+        <p>Enquanto a Solvência exige apenas pagar em dia, a Sustentabilidade vai além: exige que o clube <strong>não gaste, de forma estrutural, mais do que arrecada</strong>. O indicador central é o <strong>Resultado da Operação</strong> — a diferença entre Receitas Relevantes e Despesas Relevantes de um clube em um exercício.</p>
+        <p><strong>Receitas Relevantes</strong> somam: receitas operacionais (bilheteria, sócio-torcedor, direitos de transmissão, patrocínio, merchandising), receitas financeiras (juros, variação cambial) e receita líquida com transferências de atletas — descontados impostos sobre a receita bruta e alguns outros ajustes.</p>
+        <p><strong>Despesas Relevantes</strong> somam: despesas operacionais (incluindo salários, luvas, direitos de imagem das "Pessoas Relevantes" — atletas profissionais e comissão técnica principal), amortização e custos de registro de atletas, baixa de registro de atletas, despesas financeiras, provisão para devedores duvidosos, e dividendos distribuídos.</p>
+        <p>Um clube está em conformidade no <strong>ano isolado (T-1)</strong> se: (1) tiver <strong>superávit</strong> no Resultado da Operação; ou (2) tiver <strong>déficit integralmente coberto por Contribuições Patrimoniais</strong> efetivamente realizadas no mesmo exercício — isto é, aporte de capital novo do controlador, não dívida.</p>
+        <p>Se nenhuma das duas condições for atendida, o clube não é automaticamente punido: entra em <strong>regime de monitoramento pelo resultado agregado dos três últimos exercícios (T-1, T-2, T-3)</strong>. Nesse regime, o clube está em conformidade se apresentar superávit agregado, OU déficit agregado dentro do limite de tolerância — o maior valor entre <strong>R$ 30 milhões</strong> (Série A) ou <strong>2,5% das receitas relevantes agregadas</strong> no período (Série B: R$ 10 milhões ou 2,5%) — OU déficit acima desse limite mas integralmente coberto por Contribuições Patrimoniais no mesmo período de três anos.</p>
+        <p>A lógica declarada é: "o sistema pune a irresponsabilidade de gastar o que não se tem, mas permite o financiamento estruturado por investidores limpos." Não há teto de déficit se o buraco for integralmente coberto por dinheiro novo do proprietário (não dívida).</p>
+      `,
+      example:{
+        title:"Exemplo resolvido: aplicando a tolerância agregada",
+        body:`
+        <p>Situação (regras plenas de 2029, adaptada do exercício oficial do material da CBF): um clube da Série A tem Resultado da Operação de <strong>-R$ 42 milhões</strong> no exercício T-3, mas ele tem <strong>R$ 45 milhões de investimentos relevantes</strong> (categorias de base, etc. — ver próxima lição) que já foram excluídos do cálculo de despesas. Ajustando esse resultado, o Resultado Relevante de T-3 fica em <strong>+R$ 3 milhões</strong> — dentro da regra, mesmo isolado.</p>
+        <p>Mas suponha que, mesmo sem esse ajuste, o clube tivesse um déficit agregado de T-1+T-2+T-3 de <strong>R$ 25 milhões</strong>. Isso ainda estaria <strong>dentro da tolerância</strong> da Série A, já que o limite é o maior valor entre R$ 30 milhões e 2,5% das receitas agregadas — e R$ 25 milhões é menor que R$ 30 milhões. O clube estaria em conformidade mesmo com déficit, sem precisar de nenhum aporte extra.</p>
+        `
+      },
+      quiz:[
+        {type:"mc", q:"Como se calcula o Resultado da Operação?",
+         options:["Receita Bruta − Impostos","Receitas Relevantes − Despesas Relevantes","Patrimônio Líquido ÷ Receita","Lucro Líquido + Dividendos"], correct:1,
+         why:"O art. 50 do Regulamento define o Resultado da Operação exatamente como a diferença entre Receitas Relevantes e Despesas Relevantes de um exercício."},
+        {type:"mc", q:"Um clube da Série A com déficit no ano isolado (T-1) está automaticamente em violação do requisito de Sustentabilidade?",
+         options:["Sim, sempre","Não — ele pode ainda estar em conformidade via cobertura por Contribuições Patrimoniais, ou entrar no regime agregado de 3 anos","Não, déficit nunca é punido","Sim, mas só se o déficit for maior que R$ 100 milhões"], correct:1,
+         why:"Déficit no ano isolado não coberto por aporte de capital leva o clube ao regime de monitoramento agregado de 3 anos, não a uma violação automática."},
+        {type:"mc", q:"Qual é o limite de tolerância de déficit agregado (3 anos) para um clube da Série A?",
+         options:["R$ 10 milhões fixos","O maior valor entre R$ 30 milhões e 2,5% das receitas relevantes agregadas","5% da receita bruta","Não há limite, desde que o clube pague os juros"], correct:1,
+         why:"O art. 53, II, 'a' fixa o limite da Série A como o maior valor entre R$ 30 milhões e 2,5% das receitas relevantes agregadas no período de 3 anos."},
+        {type:"short", q:"O que cobre um déficit acima do limite de tolerância, tornando o clube ainda assim conforme?",
+         accept:"Contribuições Patrimoniais (aporte de capital novo do controlador, efetivamente realizado no mesmo período) — não dívida.",
+         why:"O sistema distingue déficit financiado por dívida (não tolerado acima do limite) de déficit coberto por capital novo do proprietário (tolerado, sem teto)."},
+        {type:"mc", q:"Quais três exercícios compõem o \"Resultado Agregado\" usado no regime de monitoramento?", options:["T e T+1","T-1, T-2 e T-3","T-1 e T-2 apenas","Os últimos 5 anos"], correct:1,
+         why:"O art. 52 define o regime agregado como a soma algébrica dos Resultados da Operação de T-1, T-2 e T-3 (os três últimos exercícios)."}
+      ]
+    },
+    {
+      id:"investimentos-relevantes-futuro",
+      title:"Investimentos Relevantes para o Futuro",
+      objectives:[
+        "Listar as seis categorias de despesa que podem ser excluídas do cálculo de Sustentabilidade",
+        "Entender por que esse mecanismo existe",
+        "Saber que esse filtro NÃO se aplica ao Pilar 3 (Custo com Elenco)"
+      ],
+      explanation:`
+        <p>O SSF distingue, dentro das despesas de um clube, entre <strong>gastos correntes</strong> (que pesam contra o clube no cálculo de Sustentabilidade) e <strong>investimentos relevantes para o futuro</strong> (que podem ser excluídos desse cálculo). É um mecanismo deliberado de incentivo: o sistema não quer que o clube corte investimento estrutural só para bater a meta financeira de curto prazo. Como resume o material da CBF: "o valor aplicado no desenvolvimento do clube e na construção de patrimônio é descontado. Investir no futuro não gera punição."</p>
+        <p>Seis categorias de despesa podem ser excluídas do cômputo final das Despesas Relevantes usadas no cálculo do Resultado da Operação, desde que diretamente atribuíveis e comprovadas:</p>
+        <ol>
+          <li><strong>Categorias de base</strong> — salários e benefícios de atletas com menos de 21 anos ainda não inscritos em competições profissionais adultas, pessoal técnico de formação, e custos de centros de treinamento de base;</li>
+          <li><strong>Futebol feminino</strong> — salários, encargos e custos operacionais/de competição das equipes femininas;</li>
+          <li><strong>Projetos sociais e comunitários</strong> — com benefício comunitário comprovado;</li>
+          <li><strong>Infraestrutura</strong> — depreciação, amortização e custos financeiros de obras estruturais (estádios, CTs);</li>
+          <li><strong>Benfeitorias em imóveis locados</strong>;</li>
+          <li><strong>Esportes olímpicos e paralímpicos</strong>.</li>
+        </ol>
+        <p>É vedada a inclusão de qualquer ajuste não previsto nesta lista — o sistema é fechado, não uma categoria genérica de "investimento".</p>
+        <p><strong>Importante</strong>: esse filtro vale apenas para o pilar de <strong>Sustentabilidade</strong> (Resultado da Operação). Ele não se aplica da mesma forma ao Pilar 3 (Custo com Elenco), cujo numerador é definido separadamente e cobre especificamente o elenco profissional principal — categorias de base, por definição, já ficam fora desse numerador porque a regra de Custo com Elenco só considera atletas do time profissional.</p>
+      `,
+      example:{
+        title:"Exemplo resolvido: separando gasto corrente de investimento",
+        body:`
+        <p>Situação: um clube gastou, no ano, R$ 20 milhões em salários do elenco profissional principal e R$ 8 milhões mantendo seu Centro de Treinamento de categorias de base (incluindo salários de atletas sub-20 ainda não profissionalizados).</p>
+        <p><strong>Resolução:</strong> Os R$ 20 milhões do elenco profissional entram integralmente nas Despesas Relevantes (pesam contra a Sustentabilidade, e também contra o Custo com Elenco no Pilar 3). Já os R$ 8 milhões do CT de base se enquadram na categoria "Categorias de base" — podem ser <strong>excluídos</strong> do cálculo de Despesas Relevantes para fins de Sustentabilidade. Note que esses R$ 8 milhões nunca entrariam no cálculo do Pilar 3 de qualquer forma, porque atletas de base não profissionalizados não são "Pessoas Relevantes" para esse indicador.</p>
+        `
+      },
+      quiz:[
+        {type:"mc", q:"Qual das opções abaixo é uma categoria de investimento que pode ser excluída do cálculo de Sustentabilidade?",
+         options:["Salários do elenco profissional principal","Categorias de base","Comissões de agentes de transferência","Dividendos distribuídos"], correct:1,
+         why:"Categorias de base é uma das seis categorias listadas no art. 56 / Anexo A.3 que podem ser excluídas — as outras três opções são exatamente o tipo de gasto corrente que permanece no cálculo."},
+        {type:"mc", q:"Quantas categorias de despesa podem ser excluídas como \"investimento relevante\"?", options:["Três","Quatro","Cinco","Seis"], correct:3,
+         why:"São seis: categorias de base, futebol feminino, projetos sociais e comunitários, infraestrutura, benfeitorias em imóveis locados, e esportes olímpicos/paralímpicos."},
+        {type:"short", q:"Esse filtro de investimentos relevantes se aplica também ao cálculo do Pilar 3 (Custo com Elenco)?",
+         accept:"Não — o filtro vale só para o pilar de Sustentabilidade (Resultado da Operação). O Pilar 3 tem seu próprio numerador, que já exclui categorias de base por definição (só conta atletas do elenco profissional).",
+         why:"São mecanismos independentes: um exclui despesas do cálculo de déficit; o outro define diretamente quem entra no numerador do Custo com Elenco."},
+        {type:"mc", q:"Por que o sistema criou essa lista de exclusões?",
+         options:["Para reduzir a arrecadação da CBF","Para não punir o clube por investir estruturalmente no futuro, evitando que ele corte investimento só para bater a meta de curto prazo","Porque a FIFA exige","Para aumentar artificialmente a receita dos clubes"], correct:1,
+         why:"É um mecanismo deliberado de incentivo: sem ele, um clube poderia ser levado a cortar categorias de base ou infraestrutura apenas para melhorar seu Resultado da Operação de curto prazo."}
+      ]
+    },
+    {
+      id:"pilar-controle-custo-elenco",
+      title:"Pilar 3: Controle de Custo com Elenco",
+      objectives:[
+        "Escrever a fórmula do Indicador de Custo com Elenco",
+        "Saber os tetos para Séries A e B",
+        "Entender o RLMT e o \"Efeito Multiplicador\" das Contribuições Patrimoniais"
+      ],
+      explanation:`
+        <p>Enquanto o Pilar 2 olha o resultado financeiro do clube como um todo, o Pilar 3 mira especificamente o maior item de risco do futebol: o <strong>gasto com o elenco principal</strong>. A régua é o <strong>Indicador de Custo com Elenco</strong>, um teto expresso como percentual da capacidade de geração de receita do clube.</p>
+        <div class="formula">Indicador de Custo com Elenco = Custo com Elenco ÷ (Receitas Operacionais + RLMT + Contribuições Patrimoniais)</div>
+        <p><strong>Numerador — Custo com Elenco</strong>, soma de três itens relativos às "Pessoas Relevantes" (atletas profissionais registrados + treinador principal + comissão técnica principal):</p>
+        <ol>
+          <li>Benefícios a empregados — salários, encargos, luvas, direitos de imagem/Arena, custos de rescisão;</li>
+          <li>Amortização e Custos de Registro dos atletas;</li>
+          <li>Custos de agentes, intermediários e partes ligadas.</li>
+        </ol>
+        <p><strong>Denominador — Receitas e capacidade de geração</strong>, soma de três itens: (1) Receitas Operacionais recorrentes; (2) <strong>RLMT (Resultado Líquido Médio de Transferências)</strong> — a média do resultado líquido de transferências apurada sobre 3 anos; (3) <strong>Contribuições Patrimoniais</strong> — aportes de capital do controlador.</p>
+        <p>A inclusão de aportes de capital no denominador cria o <strong>"Efeito Multiplicador"</strong>: ao permitir que aportes de capital entrem na base de cálculo, o proprietário pode elevar o teto de gastos da equipe injetando equity (dinheiro limpo).</p>
+        <p>Os tetos (regime pleno): <strong>Série A: 70%</strong>; <strong>Série B: 80%</strong>. Apuração anual, com base nos 12 meses do exercício encerrado (T-1).</p>
+        <p>Há uma escala de sanções financeiras proporcional a quanto o clube excedeu o teto e a quantas vezes já reincidiu, cruzando faixas de excesso (0-10%, 10-20%, 20-30%, +30%) com a ordem da violação (1ª a 4ª).</p>
+      `,
+      example:{
+        title:"Exemplo resolvido: calculando o Indicador de Custo com Elenco",
+        body:`
+        <p>Situação (do exercício oficial da CBF, regras plenas): um clube tem Receita total de <strong>R$ 800 milhões</strong> e RLMT de <strong>R$ 197 milhões</strong>. O Custo com Elenco (numerador) foi de <strong>R$ 600 milhões</strong>.</p>
+        <p><strong>Resolução passo a passo:</strong></p>
+        <ol>
+          <li>Denominador = Receita + RLMT = 800 + 197 = <strong>R$ 997 milhões</strong>. (No material de origem, esse denominador é chamado de "threshold" e reportado como R$ 698 milhões — usando apenas a base de cálculo relevante para o teto de 70% da Série A: 997 × 70% ≈ 698.)</li>
+          <li>O Custo com Elenco de R$ 600 milhões é <strong>menor</strong> que o limite de R$ 698 milhões (997 × 70%).</li>
+          <li>Logo, o clube está <strong>adimplente</strong> no Pilar 3 — o gasto com elenco está dentro do teto de 70% da Série A.</li>
+        </ol>
+        `
+      },
+      quiz:[
+        {type:"mc", q:"Qual é o teto do Indicador de Custo com Elenco para a Série A, no regime pleno?", options:["50%","60%","70%","80%"], correct:2,
+         why:"O art. 60, I do Regulamento fixa 70% para clubes da Série A (80% para a Série B)."},
+        {type:"mc", q:"O que é o RLMT?", options:["Regime de Licenciamento de Multipropriedade Total","Resultado Líquido Médio de Transferências, apurado sobre 3 anos","Relatório de Liquidação Mensal de Tributos","Receita Líquida Mensal de Transmissão"], correct:1,
+         why:"RLMT é a média (sobre 3 anos) do resultado líquido de transferências do clube, um dos três componentes do denominador da fórmula."},
+        {type:"mc", q:"O que é o \"Efeito Multiplicador\" citado no material visual da CBF?",
+         options:["O efeito de juros compostos sobre a dívida","O fato de que aportes de capital do proprietário entram no denominador da fórmula, elevando o teto de gastos permitido","Um bônus de desempenho esportivo","A multiplicação automática de multas em caso de reincidência"], correct:1,
+         why:"Ao permitir que Contribuições Patrimoniais entrem no denominador, o sistema permite que o proprietário eleve o teto de gastos com o elenco injetando capital limpo (equity)."},
+        {type:"short", q:"Quais três itens somam o numerador (Custo com Elenco) da fórmula do Pilar 3?",
+         accept:"Benefícios a empregados das Pessoas Relevantes (salários, encargos, luvas, direitos de imagem, rescisões); amortização e custos de registro dos atletas; e custos de agentes/intermediários/partes ligadas.",
+         why:"Esses são os três componentes definidos no art. 58 do Regulamento."},
+        {type:"mc", q:"Qual é o teto do Indicador de Custo com Elenco para a Série B, no regime pleno?", options:["60%","70%","80%","90%"], correct:2,
+         why:"O art. 60, II fixa 80% para clubes da Série B — um teto mais alto que os 70% da Série A."}
+      ]
+    },
+    {
+      id:"pilar-endividamento",
+      title:"Pilar 4: Endividamento de Curto Prazo",
+      objectives:[
+        "Escrever a fórmula do Indicador de Endividamento de Curto Prazo",
+        "Saber o teto final (45%)",
+        "Entender a regra anti-maquiagem (anti-window dressing)"
+      ],
+      explanation:`
+        <p>O quarto pilar não olha a dívida total do clube, mas especificamente sua <strong>liquidez de curto prazo</strong>: quanto do que o clube deve é exigível nos próximos 12 meses, em relação ao que ele arrecada. É o pilar da "segurança de liquidez" — sem colchão de caixa, o clube fica refém de antecipações de receita e empréstimos caros para fechar a temporada.</p>
+        <div class="formula">Indicador de Endividamento de Curto Prazo = OLCP ÷ Receitas Relevantes (T-1)</div>
+        <p><strong>OLCP (Obrigações Líquidas de Curto Prazo)</strong>: obrigações gerais exigíveis em até 12 meses (cíveis, trabalhistas, desportivas e fiscais), menos os ativos líquidos de curto prazo (caixa e equivalentes). <strong>Receitas Relevantes</strong>: as mesmas usadas no cálculo do Resultado da Operação (Pilar 2), do exercício T-1.</p>
+        <p><strong>Teto final: 45%</strong> — para cada R$ 100 arrecadados em receitas relevantes, no máximo R$ 45 podem estar comprometidos em dívida exigível em até 12 meses.</p>
+        <p><strong>Regra anti-maquiagem (anti-window dressing)</strong>: a ANRESF pode exigir a apuração pela <strong>média mensal dos saldos do 4º trimestre</strong> (outubro-dezembro), em vez do saldo pontual de 31/12 — isso evita que o clube faça uma liquidação artificial só no último dia do ano para "limpar a foto" do balanço e depois retomar o endividamento normalmente.</p>
+        <p>Diferente dos outros pilares, o Endividamento tem uma <strong>trajetória de queda anual e progressiva</strong> durante a transição, em vez de um salto direto do teto educativo para o teto final: 70% (2026) → 60% (2027) → 50% (2028) → 45% (2029, meta final).</p>
+        <p>Panorama de 2025: a Série A tinha R$ 8,5 bi de dívida operacional, R$ 6,0 bi de dívida tributária e R$ 3,5 bi de dívida onerosa (total de R$ 18,0 bi), contra EBITDA recorrente negativo de R$ (488) milhões. O índice de alavancagem dos 5 clubes mais endividados chegava a <strong>1,91x</strong> — bem acima do saudável.</p>
+      `,
+      example:{
+        title:"Exemplo resolvido: calculando o Indicador de Endividamento",
+        body:`
+        <p>Situação (do exercício oficial da CBF, regras plenas de 2029): um clube tem Obrigação de Curto Prazo (OLCP) tal que, dividida pelas Receitas Relevantes de T-1, resulta em <strong>36,1%</strong>.</p>
+        <p><strong>Resolução:</strong> 36,1% está <strong>abaixo</strong> do teto final de 45% — o clube está adimplente no Pilar 4. Se esse mesmo clube estivesse sendo avaliado em 2026 (teto de transição de 70%) ou 2027 (teto de 60%), ele também estaria adimplente com folga ainda maior, já que os tetos de transição são mais permissivos que o teto final.</p>
+        `
+      },
+      quiz:[
+        {type:"mc", q:"Qual é o teto final (2029) do Indicador de Endividamento de Curto Prazo?", options:["30%","45%","60%","70%"], correct:1,
+         why:"O art. 63 do Regulamento fixa 45% como o teto máximo em regime pleno."},
+        {type:"mc", q:"O que a \"regra anti-maquiagem\" evita?",
+         options:["Que o clube pague dívida em dia","Que o clube faça uma liquidação artificial só no dia 31/12 para depois retomar o endividamento normal","Que o clube contrate atletas estrangeiros","Que o clube receba patrocínio"], correct:1,
+         why:"A ANRESF pode exigir a média mensal do 4º trimestre em vez do saldo pontual de fim de ano, justamente para neutralizar esse tipo de manobra de \"window dressing\"."},
+        {type:"mc", q:"Qual é a trajetória de transição do teto de Endividamento entre 2026 e 2029?",
+         options:["45% → 45% → 45% → 45% (fixo desde o início)","70% → 60% → 50% → 45%","90% → 80% → 70% → 45%","Não há transição; a regra plena já vale em 2026"], correct:1,
+         why:"Diferente dos demais pilares, o Endividamento cai de forma progressiva e anual: 70% (2026), 60% (2027), 50% (2028), 45% (2029)."},
+        {type:"short", q:"O que compõe o numerador (OLCP) da fórmula do Pilar 4?",
+         accept:"Obrigações gerais exigíveis em até 12 meses (cíveis, trabalhistas, desportivas e fiscais), menos os ativos líquidos de curto prazo (caixa e equivalentes).",
+         why:"OLCP significa Obrigações Líquidas de Curto Prazo — 'líquidas' porque já descontam o caixa disponível."},
+        {type:"mc", q:"Em qual data-base o Regulamento normalmente apura o Indicador de Endividamento?",
+         options:["30 de junho","31 de dezembro do ano anterior (T-1), ou média do 4º trimestre se a ANRESF exigir","1º de janeiro","15 de dezembro"], correct:1,
+         why:"A base é o exercício encerrado em 31/12 de T-1, com a possibilidade de a ANRESF exigir a média do 4º trimestre para evitar manipulação."}
+      ]
+    }
+  ]
+},
+{
+  id:"mod-c", title:"Módulo C · Dados e Cronograma",
+  blurb:"A infraestrutura de reporte que sustenta os quatro pilares, e como as regras entram em vigor ao longo do tempo.",
+  lessons:[
+    {
+      id:"demonstracoes-financeiras-e-orcamento",
+      title:"Demonstrações Financeiras Anuais e Orçamento",
+      objectives:[
+        "Saber os prazos de entrega das demonstrações financeiras e do orçamento",
+        "Listar o conteúdo mínimo exigido",
+        "Entender por que essas duas peças são obrigatórias em conjunto"
+      ],
+      explanation:`
+        <p>Os quatro pilares do SSF só funcionam se apoiados em dados confiáveis e verificáveis. O Regulamento exige que todo clube publique demonstrações financeiras auditadas do ano que passou e apresente um orçamento detalhado para o ano que vem.</p>
+        <p><strong>Demonstrações Financeiras Anuais</strong>: prazo de entrega à ANRESF até <strong>30 de abril</strong> (referente ao exercício T-1) — a mesma data em que se apuram Sustentabilidade, Custo com Elenco e Endividamento. Devem seguir padrões contábeis brasileiros (CPC/IFRS) e conter, no mínimo: Balanço Patrimonial, DRE, Demonstração do Resultado Abrangente, Demonstração dos Fluxos de Caixa, Demonstração das Mutações do Patrimônio Líquido, notas explicativas, parecer da auditoria independente e Relatório da Administração. Um parecer de auditoria com opinião adversa ou abstenção já configura, por si, descumprimento do Regulamento. As demonstrações devem ficar publicadas e acessíveis por no mínimo <strong>5 anos</strong>.</p>
+        <p><strong>Orçamento Anual</strong>: prazo de apresentação até <strong>15 de dezembro</strong> do ano anterior à temporada, já aprovado pela Administração e pelo Conselho competente. Deve demonstrar que o clube tem capacidade de cumprir, ao longo da temporada seguinte, todos os quatro pilares. Diferente das demonstrações financeiras (públicas), o orçamento recebe tratamento <strong>confidencial</strong> pela ANRESF.</p>
+        <p>Por que as duas peças juntas? As demonstrações financeiras dizem onde o clube esteve; o orçamento diz para onde ele diz que vai. Ler os dois lado a lado é o que permite à ANRESF avaliar "o grau de conformidade entre os valores orçados e os efetivamente realizados" — um dos fatores considerados na negociação de um Acordo de Ajustamento de Conduta (você verá isso no Módulo E).</p>
+        <p>Junto com essas duas peças, os clubes também devem manter atualizadas informações de <strong>Governança e Transparência</strong>: composição do controle societário e identificação do "Pessoal Chave da Administração" — reportadas em até 30 dias após qualquer alteração.</p>
+      `,
+      example:{
+        title:"Exemplo resolvido: dois documentos, dois graus de sigilo",
+        body:`
+        <p>Pergunta: "Um jornalista pode pedir para ver o orçamento que um clube entregou à ANRESF em dezembro?"</p>
+        <p><strong>Resolução:</strong> Não da mesma forma que as demonstrações financeiras. O orçamento recebe tratamento <strong>confidencial</strong> pela ANRESF — diferente das demonstrações financeiras anuais, que o clube é obrigado a <strong>publicar</strong> em site próprio até 30 de abril e manter acessíveis por 5 anos. Essa assimetria faz sentido: as demonstrações relatam o que já aconteceu (informação pública, auditável por qualquer interessado), enquanto o orçamento é uma projeção estratégica sensível do clube para a temporada seguinte.</p>
+        `
+      },
+      quiz:[
+        {type:"mc", q:"Até quando o orçamento anual deve ser entregue à ANRESF?", options:["30 de abril","30 de junho","30 de novembro","15 de dezembro"], correct:3,
+         why:"O art. 73 do Regulamento fixa 15 de dezembro do ano anterior à temporada de licença."},
+        {type:"mc", q:"Quais das opções abaixo NÃO faz parte do conteúdo mínimo obrigatório das demonstrações financeiras anuais?",
+         options:["Balanço Patrimonial","Parecer da auditoria independente","Plano de marketing da próxima temporada","Demonstração dos Fluxos de Caixa"], correct:2,
+         why:"Um plano de marketing não é exigido; o conteúdo mínimo é essencialmente contábil-financeiro (Balanço, DRE, DRA, DFC, DMPL, notas, parecer de auditoria e Relatório da Administração)."},
+        {type:"mc", q:"O orçamento anual é um documento público, como as demonstrações financeiras?", options:["Sim, ambos são públicos","Não — o orçamento recebe tratamento confidencial pela ANRESF","Só é público se o clube quiser","Só é público para clubes da Série A"], correct:1,
+         why:"Diferente das demonstrações financeiras (que devem ser publicadas), o orçamento recebe tratamento confidencial."},
+        {type:"short", q:"Por quantos anos, no mínimo, as demonstrações financeiras publicadas devem permanecer acessíveis?",
+         accept:"5 anos.",
+         why:"O art. 69, parágrafo único, exige que os documentos publicados permaneçam acessíveis por no mínimo 5 anos."},
+        {type:"mc", q:"O que configura, por si só, descumprimento do Regulamento em relação à auditoria?",
+         options:["Trocar de empresa de auditoria todo ano","Um parecer de auditoria com opinião adversa ou abstenção de opinião","Entregar as demonstrações um dia antes do prazo","Usar auditoria interna além da externa"], correct:1,
+         why:"O art. 66, §2º, é explícito: parecer com opinião adversa ou abstenção de opinião já configura descumprimento, independentemente de outros fatores."}
+      ]
+    },
+    {
+      id:"cronograma-implementacao-transicao",
+      title:"Cronograma de Implementação e Transição",
+      objectives:[
+        "Distinguir Período de Transição e Período de Aplicação Plena",
+        "Montar a tabela consolidada de tetos por pilar, ano a ano",
+        "Entender por que dívidas novas de Solvência não têm carência, mesmo na fase educativa"
+      ],
+      explanation:`
+        <p>Nenhum dos quatro pilares entra em vigor no seu teto final imediatamente. O Regulamento define duas fases gerais: <strong>Período de Transição</strong> (fase educativa — descumprimento gera apenas advertência) e <strong>Período de Aplicação Plena</strong> (descumprimento sujeita o clube às sanções integrais do Capítulo 5). Cada pilar tem seu próprio calendário:</p>
+        <table>
+          <tr><th>Pilar</th><th>2026</th><th>2027</th><th>2028</th><th>2029</th></tr>
+          <tr><td>Solvência</td><td>Transição até 30/11 (só dívidas pré-2026)</td><td>Aplicação plena</td><td>Aplicação plena</td><td>Aplicação plena</td></tr>
+          <tr><td>Sustentabilidade</td><td>Só resultado isolado de 2026</td><td>Agregado de 2 anos</td><td>Agregado de 3 anos</td><td>Régua plena</td></tr>
+          <tr><td>Custo de Elenco</td><td>Teto 90%</td><td>Teto 80% (Série A)</td><td>Teto pleno: 70% (A) / 80% (B)</td><td>Pleno</td></tr>
+          <tr><td>Endividamento</td><td>Teto 70%</td><td>Teto 60%</td><td>Teto 50%</td><td>Meta final 45%</td></tr>
+        </table>
+        <p>Para <strong>Eventos de Insolvência</strong>, as regras só se aplicam a eventos ocorridos a partir de 30 de abril de 2026. Para a <strong>Série C</strong>, a primeira apuração de Solvência é em 31/03/2027, e a primeira exigência de Demonstrações Financeiras é referente a 2026 (entregue até 30/04/2027).</p>
+        <p>O ponto mais frequentemente mal compreendido do cronograma: a fase educativa de 2026 protege apenas obrigações <strong>anteriores</strong> a 1º de janeiro de 2026. Qualquer atraso de solvência gerado <strong>depois</strong> dessa data já está sujeito a sanções plenas e imediatas — não existe "ano de graça" para dívida nova, mesmo estando dentro do chamado "período de transição" do sistema como um todo.</p>
+      `,
+      example:{
+        title:"Exemplo resolvido: dívida nova x dívida antiga em 2026",
+        body:`
+        <p>Situação: em março de 2026, um clube deixa de pagar uma parcela de transferência que venceu em fevereiro de 2026 (portanto, uma obrigação assumida e vencida já em 2026).</p>
+        <p><strong>Resolução:</strong> Como a obrigação foi assumida a partir de 1º de janeiro de 2026, ela está em <strong>aplicação plena e imediata</strong> — não se beneficia da fase educativa (que só protege dívidas anteriores a 2026). Isso significa que, se não regularizada em 10 dias após a notificação, o clube já sofre o bloqueio imediato de registro de atletas, e fica sujeito às sanções plenas do Capítulo 5 — mesmo estando ainda dentro do "Período de Transição" nominal do sistema.</p>
+        `
+      },
+      quiz:[
+        {type:"mc", q:"O que caracteriza o \"Período de Transição\" do SSF?",
+         options:["O clube não precisa cumprir nenhuma regra","O descumprimento de um requisito gera apenas advertência, não as sanções plenas","As regras só valem para a Série A","Não existe período de transição"], correct:1,
+         why:"É uma fase educativa: na transição, infringir um requisito gera advertência; só no Período de Aplicação Plena as sanções integrais do Capítulo 5 entram em jogo."},
+        {type:"mc", q:"Qual é o teto do Indicador de Custo com Elenco em 2026, ano de fase educativa?", options:["70%","80%","90%","100%"], correct:2,
+         why:"Em 2026, o teto educativo do Custo com Elenco é de 90% para ambas as séries — bem mais frouxo que o teto pleno de 70%/80% de 2028 em diante."},
+        {type:"mc", q:"Dívidas de Solvência geradas DEPOIS de 1º de janeiro de 2026 têm carência da fase educativa?",
+         options:["Sim, até 30 de novembro de 2026","Não — obrigações assumidas a partir de 1º/01/2026 já estão em aplicação plena e imediata","Sim, até 2028","Depende do valor da dívida"], correct:1,
+         why:"Esse é o ponto de maior confusão: só dívidas ANTERIORES a 2026 ganham o prazo de transição até 30/11/2026. Dívida nova não tem carência nenhuma."},
+        {type:"short", q:"Em que ano o teto de Endividamento de Curto Prazo atinge sua meta final de 45%?", accept:"2029.",
+         why:"A trajetória é 70% (2026) → 60% (2027) → 50% (2028) → 45% (2029, meta final)."},
+        {type:"mc", q:"A partir de quando as regras de Eventos de Insolvência (Módulo D) passam a valer?",
+         options:["1º de janeiro de 2026","30 de abril de 2026","1º de janeiro de 2027","Não têm data de início específica"], correct:1,
+         why:"O art. 96 do Regulamento estabelece que essas regras só se aplicam a Eventos de Insolvência ocorridos a partir de 30 de abril de 2026."}
+      ]
+    }
+  ]
+},
+{
+  id:"mod-d", title:"Módulo D · Regras Especiais",
+  blurb:"Casos avançados: recuperação judicial, multipropriedade e o regime simplificado da Série C.",
+  lessons:[
+    {
+      id:"eventos-insolvencia-rj-cnrd",
+      title:"Eventos de Insolvência (RJ e CNRD)",
+      objectives:[
+        "Listar o que conta como Evento de Insolvência",
+        "Explicar as duas travas automáticas (folha e janela de transferências)",
+        "Saber o prazo de notificação e o período de monitoramento pós-recuperação"
+      ],
+      explanation:`
+        <p>Quando um clube entra em recuperação judicial (ou mecanismo equivalente), a Justiça congela as dívidas antigas — o que cria uma janela de vantagem competitiva potencial: o clube livre desse passivo poderia, em tese, gastar mais livremente que concorrentes que seguem pagando suas dívidas em dia. Essa seção do Regulamento existe para fechar essa janela — um conjunto de travas automáticas que impedem o que o material da CBF chama de "doping financeiro" durante processos de insolvência.</p>
+        <p>Conta como <strong>"Evento de Insolvência"</strong>: (1) deferimento de Recuperação Judicial; (2) protocolo de homologação de Recuperação Extrajudicial; (3) protocolo, perante a CNRD (Câmara Nacional de Resolução de Disputas) ou entidade análoga, de plano de pagamento coletivo de credores; ou (4) aditamento de um plano já homologado para incluir passivos posteriores.</p>
+        <p>Duas <strong>travas automáticas</strong> entram em vigor imediatamente:</p>
+        <ul>
+          <li><strong>Trava 1 — Congelamento da Folha</strong>: o gasto mensal com Pessoas Relevantes fica limitado à <strong>média dos 6 meses imediatamente anteriores</strong> ao evento. É proibido qualquer aumento sobre essa média.</li>
+          <li><strong>Trava 2 — "Vender para Comprar"</strong>: em cada janela de transferências, o valor líquido gasto pelo clube em compras deve ser <strong>inferior ou igual</strong> ao valor líquido arrecadado com vendas de atletas no mesmo período.</li>
+        </ul>
+        <p>Essas travas vigoram, no mínimo, até a aprovação de um <strong>Acordo de Reestruturação</strong> específico com a ANRESF — e, na ausência desse acordo, permanecem por <strong>prazo indeterminado</strong>.</p>
+        <p><strong>Prazos</strong>: o clube deve notificar a ANRESF sobre o Evento de Insolvência em até <strong>48 horas</strong> do protocolo do pedido. Após o encerramento do evento e cumprimento do Acordo de Reestruturação, o clube permanece sob <strong>monitoramento especial por 2 temporadas</strong>, com relatórios financeiros trimestrais.</p>
+      `,
+      example:{
+        title:"Exemplo resolvido: aplicando a Trava 2",
+        body:`
+        <p>Situação: um clube em recuperação judicial arrecadou R$ 12 milhões vendendo dois atletas na janela de transferências de julho.</p>
+        <p><strong>Resolução:</strong> Pela Trava 2 ("Vender para Comprar"), o clube só pode gastar, na mesma janela, <strong>até R$ 12 milhões</strong> líquidos comprando novos atletas — o saldo líquido da janela precisa ser zero ou positivo para o clube. Se ele gastar R$ 15 milhões em contratações na mesma janela, estaria violando a trava, independentemente de ter caixa disponível de outras fontes — a regra é especificamente sobre o saldo líquido das operações de transferência daquele período.</p>
+        `
+      },
+      quiz:[
+        {type:"mc", q:"Em quantas horas o clube deve notificar a ANRESF sobre um Evento de Insolvência?", options:["24 horas","48 horas","72 horas","7 dias"], correct:1,
+         why:"O art. 83 do Regulamento fixa 48 horas a partir do protocolo do pedido ou início do procedimento extrajudicial."},
+        {type:"mc", q:"O que a Trava 1 (Congelamento da Folha) limita?",
+         options:["O número de atletas estrangeiros","O gasto mensal com Pessoas Relevantes, à média dos 6 meses anteriores ao evento","O valor de ingressos vendidos","O número de sócios-torcedores"], correct:1,
+         why:"A Trava 1 limita o gasto mensal com Benefícios a Pessoas Relevantes à média dos 6 meses imediatamente anteriores ao Evento de Insolvência."},
+        {type:"mc", q:"Por quantas temporadas o clube fica em monitoramento especial após encerrar um Evento de Insolvência com sucesso?", options:["1 temporada","2 temporadas","3 temporadas","Não há monitoramento adicional"], correct:1,
+         why:"Após o cumprimento integral do Acordo de Reestruturação, o clube permanece sob monitoramento especial por 2 temporadas, com relatórios trimestrais."},
+        {type:"short", q:"O que acontece com as duas travas automáticas se o clube nunca chegar a um Acordo de Reestruturação com a ANRESF?",
+         accept:"Elas permanecem em vigor por prazo indeterminado.",
+         why:"As travas valem, no mínimo, até a aprovação do Acordo de Reestruturação — e na ausência dele, ficam valendo indefinidamente."},
+        {type:"mc", q:"Qual das opções abaixo conta como \"Evento de Insolvência\"?",
+         options:["Um clube atrasar o pagamento de um único salário","Deferimento do processamento de um pedido de Recuperação Judicial","Um clube perder uma partida importante","Troca de técnico"], correct:1,
+         why:"O deferimento de Recuperação Judicial é uma das quatro situações listadas no art. 80 que caracterizam um Evento de Insolvência."}
+      ]
+    },
+    {
+      id:"multipropriedade-clubes",
+      title:"Multipropriedade de Clubes e a Regra Anti-Laranja",
+      objectives:[
+        "Explicar a regra central de vedação de multipropriedade",
+        "Saber o que conta como \"influência significativa\"",
+        "Entender a soma de influência entre familiares e as consequências de uma situação vedada"
+      ],
+      explanation:`
+        <p>Com a chegada de investidores e grupos multiclube ao futebol brasileiro (via SAF), surge um risco distinto dos quatro pilares financeiros: um mesmo controlador poder influenciar simultaneamente dois clubes que competem entre si — comprometendo a integridade esportiva da competição, independentemente da saúde financeira de cada clube isoladamente.</p>
+        <p><strong>A regra central</strong>: é terminantemente vedado que qualquer pessoa, física ou jurídica, detenha controle ou influência significativa sobre <strong>mais de um clube</strong>, quando ambos, na mesma temporada, (1) disputem a mesma competição, ou (2) participem de divisões com relação direta de acesso e rebaixamento entre si (ex.: Série A e Série B).</p>
+        <p><strong>Influência significativa</strong> não é só ter mais de 50% das ações — é ampla: capacidade de dirigir políticas financeiras/operacionais, exercer veto relevante, nomear administradores-chave, ou deter, isolada ou conjuntamente, mais de <strong>10% dos direitos de voto</strong> com acordos qualificados.</p>
+        <p><strong>A soma de influência</strong> (regra anti-laranja): a participação não some sozinha — soma-se à do controlador a participação de <strong>cônjuge, companheiro(a) e parentes até o segundo grau</strong> (pais, filhos, irmãos). Isso fecha a rota óbvia de burlar a regra colocando o clube em nome de um familiar próximo.</p>
+        <p><strong>Consequências</strong>: constatada situação vedada, a ANRESF fixa prazo de remediação (alienação, blind trust, etc.) a ser concluído até <strong>30 dias antes do início da competição</strong> em conflito. Até lá, ficam vedadas operações entre os clubes do mesmo ecossistema (empréstimos, transferências, patrocínios, compartilhamento de staff). O descumprimento pode gerar desde multa regulatória até rebaixamento ou exclusão da competição.</p>
+        <p>Mesmo quando a multipropriedade é lícita, transferências de atletas entre clubes do mesmo grupo econômico seguem regras contábeis estritas de valor de mercado, para impedir maquiagem de balanços.</p>
+      `,
+      example:{
+        title:"Exemplo resolvido: somando a influência da família",
+        body:`
+        <p>Situação: um investidor detém 6% dos direitos de voto do Clube X. Sua esposa detém outros 5% do mesmo clube. Separadamente, o mesmo investidor tem 8% dos direitos de voto do Clube Y — que disputa a mesma divisão do Clube X, com relação direta de acesso e rebaixamento.</p>
+        <p><strong>Resolução:</strong> No Clube X, a soma da influência do investidor com a de sua esposa é 6% + 5% = <strong>11%</strong>, que já ultrapassa o limiar de 10% que caracteriza influência significativa. Como esse mesmo investidor também tem influência (ainda que sozinho, 8%, mas combinada a outros fatores de controle poderia configurar influência significativa) sobre o Clube Y, que disputa competição com relação de acesso/rebaixamento direto com o Clube X, há uma situação vedada de multipropriedade. A ANRESF fixaria prazo de remediação para desvincular uma das participações.</p>
+        `
+      },
+      quiz:[
+        {type:"mc", q:"Qual percentual de direitos de voto, isolado ou conjunto, já caracteriza \"influência significativa\" sobre um clube?", options:["5%","10%","25%","50%"], correct:1,
+         why:"O art. 86, §1º fixa o limiar em mais de 10% dos direitos de voto, com acordos de voto/veto qualificados."},
+        {type:"mc", q:"Até que grau de parentesco a participação de familiares se soma à do controlador na regra anti-laranja?",
+         options:["Só cônjuge","Até o primeiro grau (pais e filhos apenas)","Até o segundo grau (cônjuge, pais, filhos, irmãos)","Até o quarto grau (primos inclusive)"], correct:2,
+         why:"O art. 86, §2º soma cônjuge/companheiro(a) e parentes até o segundo grau: pais, filhos e irmãos."},
+        {type:"mc", q:"Até quando o prazo de remediação de uma situação vedada de multipropriedade deve estar concluído?",
+         options:["30 dias antes do início da competição em conflito","No mesmo dia da constatação","Até o fim da temporada seguinte","Não há prazo definido"], correct:0,
+         why:"O art. 86, §3º exige que a remediação (alienação, blind trust, etc.) esteja concluída até 30 dias antes do início da competição em que há o conflito."},
+        {type:"short", q:"Cite uma operação que fica vedada entre clubes do mesmo ecossistema, enquanto a situação de multipropriedade não é remediada.",
+         accept:"Empréstimos, transferências de atletas, patrocínios, compartilhamento de serviços/informações sensíveis, ou cessão de staff técnico/dirigentes entre os clubes do mesmo grupo.",
+         why:"O art. 86, §4º veda essas operações até a remediação, salvo autorização prévia da ANRESF a valor de mercado."},
+        {type:"mc", q:"A regra de multipropriedade impede um mesmo controlador de ter clubes em quais situações?",
+         options:["Somente na mesma competição exata","Na mesma competição OU em divisões com acesso/rebaixamento direto entre si","Somente entre Série A e Série C","A regra não existe para SAFs"], correct:1,
+         why:"O art. 86 cobre as duas situações: mesma edição de competição, ou divisões com relação direta de acesso e rebaixamento entre si."}
+      ]
+    },
+    {
+      id:"serie-c-monitoramento-simplificado",
+      title:"Sistema de Monitoramento Simplificado (Série C)",
+      objectives:[
+        "Saber quais dos seis requisitos econômico-financeiros a Série C precisa cumprir",
+        "Entender por que o regime é mais simples",
+        "Saber que o rigor sancionatório NÃO é reduzido"
+      ],
+      explanation:`
+        <p>O regime completo de quatro pilares (Solvência, Sustentabilidade, Custo com Elenco, Endividamento) se aplica apenas às Séries A e B. Para a Série C, o Regulamento cria um regime deliberadamente mais leve: o <strong>Sistema de Monitoramento Simplificado (SMS)</strong>.</p>
+        <p>A Série C precisa cumprir apenas dois dos seis requisitos econômico-financeiros do regime completo:</p>
+        <ol>
+          <li><strong>Requisito de Solvência</strong> (mesmas regras do Pilar 1);</li>
+          <li><strong>Envio e publicação de informações financeiras</strong> (mesmas regras de Demonstrações Financeiras).</li>
+        </ol>
+        <table>
+          <tr><th>Requisito</th><th>Séries A e B</th><th>Série C</th></tr>
+          <tr><td>Solvência (pagar em dia)</td><td>Sim</td><td>Sim</td></tr>
+          <tr><td>Balanço auditado (transparência)</td><td>Sim</td><td>Sim</td></tr>
+          <tr><td>Sustentabilidade (déficit)</td><td>Sim</td><td>Não</td></tr>
+          <tr><td>Controle de custos (teto de elenco)</td><td>Sim</td><td>Não</td></tr>
+          <tr><td>Endividamento de curto prazo</td><td>Sim</td><td>Não</td></tr>
+        </table>
+        <p>A lógica: solvência e transparência são consideradas a base mínima indispensável para qualquer clube profissional, independentemente da divisão, enquanto os índices mais complexos (sustentabilidade, custo, endividamento) fazem mais sentido para clubes com maior porte financeiro e risco sistêmico (Séries A e B).</p>
+        <p><strong>Importante</strong>: simplificação na <strong>quantidade de regras</strong> não significa leniência nas <strong>punições</strong> — o rigor sancionatório para quem descumpre é o mesmo regime do Capítulo 5 (Módulo E).</p>
+        <p><strong>Cronograma</strong>: a primeira apuração de Solvência da Série C ocorre em <strong>31 de março de 2027</strong> — um ano depois do início de vigência geral do Regulamento. A primeira exigência de Demonstrações Financeiras é referente ao exercício de 2026, entregue até 30 de abril de 2027.</p>
+      `,
+      example:{
+        title:"Exemplo resolvido: um clube da Série C com déficit alto",
+        body:`
+        <p>Pergunta: "Um clube da Série C teve um déficit financeiro enorme em 2027, muito acima do que seria tolerado para um clube da Série A. Ele é punido por isso?"</p>
+        <p><strong>Resolução:</strong> Não pelo requisito de Sustentabilidade — porque esse requisito <strong>não se aplica</strong> à Série C (só Séries A e B). O clube da Série C só precisa comprovar Solvência (pagamentos em dia) e publicar suas demonstrações financeiras. Se ele cumprir esses dois requisitos, não há violação do SSF por causa do déficit em si. Isso não significa ausência total de risco: o clube ainda está sujeito às regras normais de solvência — se o déficit levar a atraso de pagamentos, aí sim ele entraria em violação (e com o mesmo rigor sancionatório de qualquer outra série).</p>
+        `
+      },
+      quiz:[
+        {type:"mc", q:"Quais dos seis requisitos econômico-financeiros do regime completo a Série C precisa cumprir?",
+         options:["Todos os seis","Apenas Solvência e envio/publicação de informações financeiras","Apenas Custo com Elenco","Nenhum — a Série C está isenta do SSF"], correct:1,
+         why:"O art. 99 limita a Série C a apenas dois requisitos: Solvência e Demonstrações Financeiras — deixando de fora Sustentabilidade, Custo com Elenco e Endividamento."},
+        {type:"mc", q:"Quando ocorre a primeira apuração de Solvência para clubes da Série C?", options:["30 de abril de 2026","31 de março de 2027","1º de janeiro de 2026","31 de dezembro de 2029"], correct:1,
+         why:"O art. 102, I fixa a data de verificação de 31 de março de 2027 como a primeira apuração de Solvência da Série C."},
+        {type:"mc", q:"O rigor das sanções para a Série C é menor do que para as Séries A e B?",
+         options:["Sim, as multas são reduzidas pela metade","Não — o regime sancionatório é o mesmo do Capítulo 5, mesmo com menos requisitos exigidos","Sim, não há sanções para a Série C","Depende do estado do clube"], correct:1,
+         why:"A simplificação está na quantidade de regras aplicáveis, não no rigor das punições, que segue o mesmo Capítulo 5 do Regulamento."},
+        {type:"short", q:"Por que Sustentabilidade, Custo com Elenco e Endividamento não se aplicam à Série C?",
+         accept:"Porque esses índices financeiros mais sofisticados fazem mais sentido para clubes com maior porte financeiro e risco sistêmico (Séries A e B); a Série C fica só com a base mínima: solvência e transparência.",
+         why:"É uma opção de desenho regulatório: cobrar todos os índices complexos da Série C não seria proporcional ao seu porte e risco sistêmico."},
+        {type:"mc", q:"Até quando a Série C deve entregar a primeira Demonstração Financeira exigida (referente a 2026)?", options:["30 de abril de 2026","31 de março de 2027","30 de abril de 2027","15 de dezembro de 2027"], correct:2,
+         why:"O art. 102, II fixa 30 de abril de 2027 como prazo para a primeira Demonstração Financeira, referente ao exercício de 2026."}
+      ]
+    }
+  ]
+},
+{
+  id:"mod-e", title:"Módulo E · Consequências e Aplicação",
+  blurb:"O que acontece quando um clube descumpre as regras, e como o SSF se aplicaria hoje aos clubes reais da Série A.",
+  lessons:[
+    {
+      id:"sancoes-e-responsabilizacao",
+      title:"Sanções e Responsabilização",
+      objectives:[
+        "Listar os quatro princípios que orientam toda sanção",
+        "Ordenar as sete sanções aplicáveis aos clubes, da mais leve à mais grave",
+        "Explicar o Acordo de Ajustamento de Conduta (AAC) e quando ele é priorizado",
+        "Distinguir responsabilidade objetiva do clube e responsabilização pessoal de dirigentes"
+      ],
+      explanation:`
+        <p>O Capítulo 5 do Regulamento define o que acontece quando um clube — ou uma pessoa física dentro dele — descumpre qualquer requisito do SSF. O desenho não é puramente punitivo: existe uma via negociada (o AAC) para clubes de primeira infração, reservando as sanções mais duras para reincidência, má-fé ou descumprimento do pilar mais básico (Solvência).</p>
+        <p>Toda sanção segue quatro princípios cumulativos: <strong>Proporcionalidade</strong> (reflete a gravidade e o histórico do clube), <strong>Progressividade</strong> (infrações reiteradas geram sanções mais severas), <strong>Individualização</strong> (cada caso é analisado com seus agravantes/atenuantes) e <strong>Finalidade Pedagógica</strong> (compelir o clube a corrigir a gestão, não só puni-lo).</p>
+        <p>As sanções aos clubes, <strong>em ordem de gravidade</strong>: (1) Advertência pública; (2) Multa pecuniária; (3) Retenção de receitas; (4) Restrição de registro de atletas; (5) Dedução de pontos; (6) Exclusão de competições nacionais/continentais; (7) <strong>Não concessão, rebaixamento ou cassação da licença</strong> — a mais grave. Podem ser aplicadas isolada ou cumulativamente.</p>
+        <p>O <strong>Acordo de Ajustamento de Conduta (AAC)</strong> é uma via negociada: em vez do processo sancionatório ordinário, a ANRESF propõe um plano de reestruturação financeira com projeções plurianuais, plano de ação, e prazo máximo de <strong>48 meses</strong>. Na primeira infração, a ANRESF prioriza o AAC — <strong>exceto</strong> quando a infração é descumprimento do requisito de Solvência, caso em que as sanções cabíveis se aplicam de imediato, sem essa preferência negocial.</p>
+        <p>A punição ao clube não exclui a <strong>responsabilização pessoal</strong> de dirigentes, administradores ou controladores que tenham concorrido — por dolo ou culpa — para a infração. Sanções possíveis: advertência, multa, suspensão temporária, inelegibilidade, ou <strong>banimento do futebol</strong> (a mais grave, para fraude ou má-fé comprovada). Importante: o cumprimento do SSF é <strong>responsabilidade objetiva do clube</strong> — ele responde por violação independentemente de se apurar dolo ou culpa de seus administradores; a responsabilização pessoal é adicional, não substitui a do clube.</p>
+      `,
+      example:{
+        title:"Exemplo resolvido: quando o AAC não é priorizado",
+        body:`
+        <p>Situação: um clube comete sua <strong>primeira infração</strong> ao SSF — mas essa infração é justamente um descumprimento do requisito de <strong>Solvência</strong> (não pagou salários em dia).</p>
+        <p><strong>Resolução:</strong> Embora a regra geral seja priorizar o AAC para a primeira infração de um clube, há uma exceção explícita: quando a infração é de Solvência, as sanções cabíveis se aplicam <strong>de imediato</strong>, sem a preferência negocial do AAC. A lógica: pagar em dia é a obrigação mais básica do sistema, e não há espaço para negociação — diferente de, por exemplo, uma primeira violação do teto de Custo com Elenco, onde o clube teria chance de negociar um plano de reenquadramento.</p>
+        `
+      },
+      quiz:[
+        {type:"mc", q:"Qual é a sanção mais grave aplicável a um clube pelo Regulamento?",
+         options:["Multa pecuniária","Dedução de pontos","Não concessão, rebaixamento ou cassação da licença","Advertência pública"], correct:2,
+         why:"A lista do art. 106 termina com a sanção mais severa: não concessão, rebaixamento ou cassação da licença, que pode impedir a participação do clube nos Campeonatos."},
+        {type:"mc", q:"Qual é o prazo máximo para o cumprimento integral das metas de um Acordo de Ajustamento de Conduta?", options:["12 meses","24 meses","36 meses","48 meses"], correct:3,
+         why:"O art. 107, §1º, II fixa metas intermediárias anuais com prazo máximo de 48 meses para o cumprimento integral."},
+        {type:"mc", q:"Em qual situação a ANRESF NÃO prioriza a via do AAC, mesmo sendo a primeira infração do clube?",
+         options:["Quando a infração é de Endividamento","Quando a infração é de descumprimento do requisito de Solvência","Quando o clube é da Série C","Nunca há exceção — o AAC é sempre priorizado na primeira infração"], correct:1,
+         why:"O art. 108, parágrafo único, faz essa ressalva expressa: infrações de Solvência levam à aplicação imediata das sanções cabíveis, sem a preferência pelo AAC."},
+        {type:"short", q:"O que significa dizer que o cumprimento do SSF é \"responsabilidade objetiva do clube\"?",
+         accept:"O clube responde por qualquer violação do Regulamento independentemente de se apurar dolo ou culpa de seus administradores — a responsabilização pessoal de dirigentes é adicional, não substitui a do clube.",
+         why:"O art. 112 estabelece essa responsabilidade objetiva: não importa se houve má intenção do administrador — o clube responde de qualquer forma."},
+        {type:"mc", q:"Qual das opções abaixo é uma sanção aplicável a PESSOAS FÍSICAS (não ao clube)?",
+         options:["Dedução de pontos","Cassação da licença do clube","Banimento do futebol","Retenção de receitas do clube"], correct:2,
+         why:"O banimento do futebol é a sanção pessoal mais grave, reservada para fraude ou má-fé comprovada por parte do indivíduo — distinta das sanções institucionais aplicadas ao clube."}
+      ]
+    },
+    {
+      id:"panorama-aplicacao-futebol-brasileiro",
+      title:"Panorama de Aplicação no Futebol Brasileiro",
+      objectives:[
+        "Interpretar o estudo de caso de Flamengo, Corinthians e Cruzeiro",
+        "Ler a tabela agregada dos 20 clubes da Série A (transição x regras finais)",
+        "Refazer o exercício numérico de aplicação dos três pilares dependentes de índice"
+      ],
+      explanation:`
+        <p>Esta é a lição mais avançada do curso — só faz sentido depois de entender os quatro pilares e o cronograma de transição. Ela reúne a simulação de como o SSF se aplicaria hoje aos 20 clubes da Série A, com base nos balanços de 2025.</p>
+        <p><strong>Três casos ilustrativos</strong>: <strong>Flamengo</strong> está conforme nos três pilares dependentes de índice — endividamento em ~21% (folga grande sobre o teto de 45%) e resultado operacional de +R$ 313 milhões. <strong>Corinthians</strong> tem custo de elenco folgado (~39%), mas reprova em Endividamento (~76% — acima até do teto de transição), exigindo reestruturar ~R$ 316 milhões de dívida; baixas contábeis de 2025 também prejudicam sua Sustentabilidade. <strong>Cruzeiro (SAF)</strong> fica conforme em Sustentabilidade graças a aportes dos controladores que cobrem o prejuízo integralmente, mas seu custo de elenco (~63%) e endividamento (~47%) cumprem só a transição — furando as metas finais de 70% e 45%.</p>
+        <p><strong>O painel completo dos 20 clubes</strong>: aplicando as regras retroativamente, <strong>9 de 20 clubes (45%)</strong> passariam em todos os pilares sob as regras de <strong>transição</strong> — Bahia, Cruzeiro, Flamengo, Fluminense, Juventude, Mirassol, Palmeiras, Red Bull Bragantino, São Paulo. Sob as <strong>regras finais</strong> de 2029, esse número cai para apenas <strong>6 de 20 (30%)</strong>: Bahia, Flamengo, Juventude, Mirassol, Palmeiras, Red Bull Bragantino.</p>
+        <p>O padrão que emerge: no período de transição, <strong>Sustentabilidade</strong> é o critério com maior taxa de reprovação (8 de 20 clubes reprovados); nas regras finais, o eixo de reprovação muda para <strong>Endividamento</strong>, cujo número de reprovados salta de 7 para 13 entre a fase de transição e a fase final — efeito direto da queda do teto de 70% para 45%.</p>
+        <p>Esses números mostram, na prática, por que o cronograma gradual (Módulo C) foi considerado necessário: a maioria dos clubes da Série A ainda não cumpriria as regras plenas do SSF se elas valessem integralmente hoje.</p>
+      `,
+      example:{
+        title:"Exemplo resolvido: o exercício numérico oficial (regras plenas de 2029)",
+        body:`
+        <p>Dados (R$ milhões): Receitas T-1/T-2/T-3 = 1020/830/830; Despesas = 660/845/725; Lucro Líquido = 240/-135/-42; Ativos T-1/T-2/T-3 = 892/1115/1154; Passivo = 842/1065/1104; Obrigação CP = 200/220/300.</p>
+        <p><strong>Checagem dos três pilares dependentes de índice:</strong></p>
+        <ol>
+          <li><strong>Sustentabilidade</strong>: o Lucro Líquido de T-3 é -R$ 42 milhões, mas com R$ 45 milhões de investimentos relevantes excluídos do cálculo (Lição "Investimentos Relevantes"), o Resultado Relevante fica em <strong>+R$ 3 milhões</strong> — dentro da regra.</li>
+          <li><strong>Custo com Elenco</strong>: Receita total de R$ 800 milhões + RLMT de R$ 197 milhões dão um limite de R$ 698 milhões (70% do denominador), acima do investimento de R$ 600 milhões em elenco — <strong>adimplente</strong>.</li>
+          <li><strong>Endividamento</strong>: Obrigação de Curto Prazo / Receitas Relevantes (T-1) = <strong>36,1%</strong>, dentro do teto final de 45% — <strong>adimplente</strong>.</li>
+        </ol>
+        <p>Esse clube fictício passaria nos três pilares dependentes de índice, mesmo sob as regras plenas de 2029.</p>
+        `
+      },
+      quiz:[
+        {type:"mc", q:"No estudo de caso, qual clube reprova especificamente no pilar de Endividamento?", options:["Flamengo","Corinthians","Cruzeiro (SAF)","Nenhum dos três"], correct:1,
+         why:"O Corinthians tem endividamento estimado em ~76% da receita — acima até do teto de transição, muito longe da meta final de 45%."},
+        {type:"mc", q:"Quantos dos 20 clubes da Série A passariam em TODOS os pilares sob as regras FINAIS (2029)?", options:["20 (100%)","9 (45%)","6 (30%)","0 (nenhum)"], correct:2,
+         why:"Apenas 6 de 20 clubes (30%) — Bahia, Flamengo, Juventude, Mirassol, Palmeiras e Red Bull Bragantino — passariam sob as regras plenas."},
+        {type:"mc", q:"Qual critério tem o maior salto no número de reprovados entre a fase de transição e a fase final?",
+         options:["Custo de Elenco","Endividamento","Sustentabilidade","Solvência"], correct:1,
+         why:"Endividamento salta de 7 para 13 clubes reprovados entre transição e regras finais — o maior aumento, causado pela queda do teto de 70% para 45%."},
+        {type:"short", q:"Por que o Cruzeiro (SAF) consegue ficar conforme no pilar de Sustentabilidade mesmo tendo prejuízo?",
+         accept:"Porque os aportes de capital (Contribuições Patrimoniais) dos controladores superam integralmente o prejuízo, cobrindo o déficit — o que a regra de Sustentabilidade permite.",
+         why:"Isso ilustra exatamente a lógica do Pilar 2: déficit coberto por capital novo (não dívida) mantém o clube em conformidade."},
+        {type:"mc", q:"No período de TRANSIÇÃO (tetos mais frouxos), qual critério tem a maior taxa de reprovação entre os 20 clubes?",
+         options:["Custo de Elenco","Endividamento","Sustentabilidade","Governança"], correct:2,
+         why:"Na fase de transição, Sustentabilidade reprova 8 dos 20 clubes — mais que Endividamento (7) e muito mais que Custo de Elenco (0)."}
+      ]
+    }
+  ]
+}
+];
+
+/* Índice plano de lições, na ordem exata do index.md */
+const LESSONS = [];
+COURSE.forEach(m => m.lessons.forEach(l => LESSONS.push({...l, moduleId:m.id, moduleTitle:m.title})));
+const LESSON_BY_ID = Object.fromEntries(LESSONS.map(l => [l.id, l]));
+
+/* =========================================================================
+   PROVA FINAL — ~15 questões cobrindo todos os módulos
+   ========================================================================= */
+const EXAM = [
+  {lessonId:"o-que-e-o-ssf", q:"Quantos pilares formam o SSF?", type:"mc", options:["Dois","Três","Quatro","Cinco"], correct:2},
+  {lessonId:"o-que-e-o-ssf", q:"A partir de quando o Regulamento do SSF vale?", type:"mc", options:["2025","2026","2027","2029"], correct:1},
+  {lessonId:"governanca-anresf", q:"Qual órgão julga o cumprimento do SSF pelos clubes?", type:"mc", options:["A própria CBF diretamente","O STJD","A ANRESF","A CVM"], correct:2},
+  {lessonId:"governanca-anresf", q:"Quantos meses de \"quarentena\" (sem cargo de gestão em clube) um profissional precisa para integrar a ANRESF?", type:"mc", options:["6","12","18","24"], correct:3},
+  {lessonId:"pilar-solvencia", q:"Em quantos dias a ANRESF intima o clube devedor após denúncia de inadimplência?", type:"mc", options:["5","10","15","30"], correct:1},
+  {lessonId:"pilar-sustentabilidade-operacional", q:"O Resultado da Operação é calculado como:", type:"mc", options:["Receita Bruta menos Impostos","Receitas Relevantes menos Despesas Relevantes","Patrimônio Líquido dividido pela Receita","EBITDA menos Dívida"], correct:1},
+  {lessonId:"investimentos-relevantes-futuro", q:"Cite uma categoria de despesa que pode ser excluída do cálculo de Sustentabilidade.", type:"short", accept:"Categorias de base, futebol feminino, projetos sociais, infraestrutura, benfeitorias em imóveis locados, ou esportes olímpicos/paralímpicos."},
+  {lessonId:"pilar-controle-custo-elenco", q:"Qual é o teto do Custo com Elenco para a Série A (regra final)?", type:"mc", options:["50%","60%","70%","80%"], correct:2},
+  {lessonId:"pilar-endividamento", q:"Qual é o teto final do Indicador de Endividamento de Curto Prazo?", type:"mc", options:["30%","45%","60%","70%"], correct:1},
+  {lessonId:"demonstracoes-financeiras-e-orcamento", q:"Até quando o orçamento anual deve ser entregue à ANRESF?", type:"mc", options:["30 de abril","30 de junho","30 de novembro","15 de dezembro"], correct:3},
+  {lessonId:"cronograma-implementacao-transicao", q:"Dívidas de Solvência assumidas a partir de 1º/01/2026 têm carência da fase educativa?", type:"mc", options:["Sim, até 30/11/2026","Não, aplicação plena imediata","Sim, até 2029","Só para a Série A"], correct:1},
+  {lessonId:"eventos-insolvencia-rj-cnrd", q:"Em quantas horas o clube deve notificar a ANRESF sobre um Evento de Insolvência?", type:"mc", options:["24h","48h","72h","7 dias"], correct:1},
+  {lessonId:"multipropriedade-clubes", q:"Qual percentual de direitos de voto já caracteriza \"influência significativa\" sobre um clube?", type:"mc", options:["5%","10%","25%","50%"], correct:1},
+  {lessonId:"serie-c-monitoramento-simplificado", q:"Quais requisitos a Série C precisa cumprir?", type:"mc", options:["Todos os 4 pilares","Só Custo de Elenco","Solvência e envio/publicação de informações financeiras","Nenhum"], correct:2},
+  {lessonId:"sancoes-e-responsabilizacao", q:"Qual é a sanção mais grave aplicável a um clube?", type:"mc", options:["Multa pecuniária","Dedução de pontos","Não concessão, rebaixamento ou cassação da licença","Advertência pública"], correct:2},
+  {lessonId:"panorama-aplicacao-futebol-brasileiro", q:"Quantos dos 20 clubes da Série A passariam em todos os pilares sob as regras FINAIS (2029)?", type:"mc", options:["20","9","6","0"], correct:2}
+];
+
+/* =========================================================================
+   ESTADO / localStorage
+   ========================================================================= */
+const LS_KEY = "ssf_curso_progress_v1";
+function loadState(){
+  try{ return JSON.parse(localStorage.getItem(LS_KEY)) || {lessons:{}, exam:null}; }
+  catch(e){ return {lessons:{}, exam:null}; }
+}
+function saveState(){ localStorage.setItem(LS_KEY, JSON.stringify(state)); }
+let state = loadState();
+
+function getLessonState(id){
+  if(!state.lessons[id]) state.lessons[id] = {done:false, quizAnswers:{}, score:null, total:null};
+  return state.lessons[id];
+}
+
+function computeProgress(){
+  const total = LESSONS.length;
+  const done = LESSONS.filter(l => state.lessons[l.id] && state.lessons[l.id].done).length;
+  return {done, total, pct: total ? Math.round((done/total)*100) : 0};
+}
+
+function updateTopbar(){
+  const {done,total,pct} = computeProgress();
+  document.getElementById("progress-fill").style.width = pct + "%";
+  document.getElementById("progress-label").textContent = pct + "% concluído (" + done + "/" + total + ")";
+}
+
+/* =========================================================================
+   SIDEBAR
+   ========================================================================= */
+function masteryBadge(ls){
+  if(ls.score === null || ls.total === null) return "";
+  const pct = Math.round((ls.score/ls.total)*100);
+  let cls = "mastery-low";
+  if(pct >= 80) cls = "mastery-high"; else if(pct >= 50) cls = "mastery-mid";
+  return `<span class="lesson-mastery ${cls}">${pct}%</span>`;
+}
+
+function renderSidebar(activeId){
+  const nav = document.getElementById("sidebar");
+  let html = "";
+  COURSE.forEach(mod => {
+    const modDone = mod.lessons.filter(l => state.lessons[l.id] && state.lessons[l.id].done).length;
+    html += `<div class="module">
+      <div class="module-head" onclick="goHome()">
+        <h3>${mod.title}</h3>
+        <span class="module-progress">${modDone}/${mod.lessons.length}</span>
+      </div>`;
+    mod.lessons.forEach(l => {
+      const ls = getLessonState(l.id);
+      html += `<div class="lesson-item ${l.id===activeId?'active':''}" onclick="navigate('${l.id}')">
+        <span class="lesson-check ${ls.done?'done':''}" onclick="event.stopPropagation(); toggleDone('${l.id}')">${ls.done?'✓':''}</span>
+        <span class="lesson-title">${l.title}</span>
+        ${masteryBadge(ls)}
+      </div>`;
+    });
+    html += `</div>`;
+  });
+  html += `<div class="exam-sidebar-item" onclick="navigate('exam')">📝 Prova Final</div>`;
+  nav.innerHTML = html;
+}
+
+function toggleDone(id){
+  const ls = getLessonState(id);
+  ls.done = !ls.done;
+  saveState();
+  renderSidebar(currentLessonId);
+  updateTopbar();
+}
+
+/* =========================================================================
+   HOME
+   ========================================================================= */
+function goHome(){ navigate(""); }
+
+function renderHome(){
+  const {done,total,pct} = computeProgress();
+  let cards = COURSE.map(m => `
+    <div class="module-card" onclick="navigate('${m.lessons[0].id}')">
+      <h3>${m.title}</h3>
+      <p>${m.blurb}</p>
+      <p style="margin-top:8px; font-weight:700; color:var(--blue);">${m.lessons.length} aula${m.lessons.length>1?'s':''}</p>
+    </div>`).join("");
+  document.getElementById("content").innerHTML = `
+    <div class="home-hero">
+      <h1>⚽ Fair Play Financeiro: o Curso</h1>
+      <p>Um curso autoguiado, estilo Khan Academy, sobre o Sistema de Sustentabilidade Financeira (SSF) da CBF — construído inteiramente a partir da sua wiki pessoal. Progresso salvo automaticamente no seu navegador (${pct}% concluído até agora).</p>
+      <button class="btn" style="padding:12px 26px; font-size:15px;" onclick="navigate('${LESSONS[0].id}')">Começar pela Lição 1 →</button>
+    </div>
+    <div class="module-cards">${cards}</div>
+  `;
+  currentLessonId = null;
+  renderSidebar(null);
+  updateTopbar();
+}
+
+/* =========================================================================
+   RENDER DE UMA LIÇÃO
+   ========================================================================= */
+let currentLessonId = null;
+
+function renderLesson(id){
+  const l = LESSON_BY_ID[id];
+  if(!l){ renderHome(); return; }
+  currentLessonId = id;
+  const ls = getLessonState(id);
+  const idxInAll = LESSONS.findIndex(x => x.id === id);
+  const prev = LESSONS[idxInAll-1];
+  const next = LESSONS[idxInAll+1];
+
+  let quizHtml = l.quiz.map((q,i) => renderQuizQuestion(l.id, q, i, l.quiz.length)).join("");
+
+  document.getElementById("content").innerHTML = `
+    <div class="crumb">${l.moduleTitle}</div>
+    <h1 class="lesson-title-h">${l.title}</h1>
+
+    <div class="card">
+      <h2>🎯 Objetivos de aprendizagem</h2>
+      <ul class="obj-list">${l.objectives.map(o=>`<li>${o}</li>`).join("")}</ul>
+    </div>
+
+    <div class="card explain">
+      <h2>📖 Explicação</h2>
+      ${l.explanation}
+    </div>
+
+    <div class="card example-card explain">
+      <h2>✅ ${l.example.title}</h2>
+      ${l.example.body}
+    </div>
+
+    <div class="tutor-note">
+      🤔 <strong>Travou nesse conceito?</strong> Peça pro seu tutor: rode <code>/understand-chat</code> e faça perguntas mais profundas sobre "${l.title}" — ele conhece toda a sua wiki de Fair Play Financeiro e pode explicar de outro jeito, com mais exemplos.
+    </div>
+
+    <div class="card">
+      <h2>🧠 Teste seu entendimento</h2>
+      <div id="quiz-container">${quizHtml}</div>
+      <div style="margin-top:10px; display:flex; align-items:center; gap:12px;">
+        <button class="btn" onclick="finishQuiz('${l.id}')">Finalizar quiz da aula</button>
+        <span id="quiz-result-${l.id}"></span>
+      </div>
+    </div>
+
+    <div class="lesson-nav">
+      <button class="btn secondary" ${prev?`onclick="navigate('${prev.id}')"`:'disabled'}>← ${prev ? prev.title : 'Início do curso'}</button>
+      <button class="btn secondary" ${next?`onclick="navigate('${next.id}')"`:'disabled'}>${next ? next.title : 'Fim — vá para a Prova Final'} →</button>
+    </div>
+  `;
+  renderSidebar(id);
+  updateTopbar();
+  showExistingScore(l.id);
+}
+
+function renderQuizQuestion(lessonId, q, idx, total){
+  const qid = `${lessonId}__${idx}`;
+  if(q.type === "mc"){
+    let opts = q.options.map((opt,oi) => `
+      <label class="q-option" id="opt-${qid}-${oi}">
+        <input type="radio" name="q-${qid}" value="${oi}">
+        ${opt}
+      </label>`).join("");
+    return `
+      <div class="quiz-q" id="quizq-${qid}">
+        <div class="q-num">Pergunta ${idx+1} de ${total} · Múltipla escolha</div>
+        <div class="q-text">${q.q}</div>
+        <div class="q-options">${opts}</div>
+        <div class="q-actions">
+          <button class="btn secondary" onclick="revealMC('${lessonId}',${idx})">Verificar resposta</button>
+        </div>
+        <div class="reveal-box" id="reveal-${qid}"></div>
+      </div>`;
+  } else {
+    return `
+      <div class="quiz-q q-short" id="quizq-${qid}">
+        <div class="q-num">Pergunta ${idx+1} · Resposta curta</div>
+        <div class="q-text">${q.q}</div>
+        <input type="text" id="input-${qid}" placeholder="Digite sua resposta em poucas palavras…">
+        <div class="q-actions">
+          <button class="btn secondary" onclick="revealShort('${lessonId}',${idx})">Ver resposta certa</button>
+        </div>
+        <div class="reveal-box" id="reveal-${qid}"></div>
+      </div>`;
+  }
+}
+
+function markAnswer(lessonId, idx, correct){
+  const ls = getLessonState(lessonId);
+  ls.quizAnswers[idx] = correct;
+  saveState();
+}
+
+function revealMC(lessonId, idx){
+  const l = LESSON_BY_ID[lessonId];
+  const q = l.quiz[idx];
+  const qid = `${lessonId}__${idx}`;
+  const chosen = document.querySelector(`input[name="q-${qid}"]:checked`);
+  const box = document.getElementById(`reveal-${qid}`);
+  if(!chosen){
+    box.className = "reveal-box show";
+    box.innerHTML = `<strong>Escolha uma alternativa antes de verificar.</strong>`;
+    return;
+  }
+  const chosenIdx = parseInt(chosen.value,10);
+  q.options.forEach((opt,oi) => {
+    const el = document.getElementById(`opt-${qid}-${oi}`);
+    el.classList.remove("correct-ans","wrong-ans");
+    if(oi === q.correct) el.classList.add("correct-ans");
+    else if(oi === chosenIdx) el.classList.add("wrong-ans");
+  });
+  const isCorrect = chosenIdx === q.correct;
+  box.className = "reveal-box show";
+  box.innerHTML = `<strong>${isCorrect ? "✅ Correto!" : "❌ Não foi dessa vez."}</strong> Resposta certa: <em>${q.options[q.correct]}</em>
+    <div class="why">Por quê: ${q.why}</div>`;
+  markAnswer(lessonId, idx, isCorrect);
+  document.querySelectorAll(`input[name="q-${qid}"]`).forEach(r => r.disabled = true);
+}
+
+function revealShort(lessonId, idx){
+  const l = LESSON_BY_ID[lessonId];
+  const q = l.quiz[idx];
+  const qid = `${lessonId}__${idx}`;
+  const box = document.getElementById(`reveal-${qid}`);
+  box.className = "reveal-box show";
+  box.innerHTML = `<strong>Resposta modelo:</strong> ${q.accept}
+    <div class="why">Por quê: ${q.why}</div>
+    <div class="self-check" style="margin-top:10px;">
+      <span style="align-self:center; font-size:13px; color:var(--ink-soft); margin-right:4px;">Comparando com o que você escreveu:</span>
+      <button onclick="selfGrade('${lessonId}',${idx},true,this)">Eu acertei ✓</button>
+      <button onclick="selfGrade('${lessonId}',${idx},false,this)">Eu errei ✗</button>
+    </div>`;
+  document.getElementById(`input-${qid}`).disabled = true;
+}
+
+function selfGrade(lessonId, idx, correct, btn){
+  markAnswer(lessonId, idx, correct);
+  const parent = btn.parentElement;
+  parent.querySelectorAll("button").forEach(b => b.classList.remove("sel-correct","sel-wrong"));
+  btn.classList.add(correct ? "sel-correct" : "sel-wrong");
+}
+
+function finishQuiz(lessonId){
+  const l = LESSON_BY_ID[lessonId];
+  const ls = getLessonState(lessonId);
+  const answered = Object.keys(ls.quizAnswers).length;
+  if(answered < l.quiz.length){
+    document.getElementById(`quiz-result-${lessonId}`).innerHTML =
+      `<span style="color:var(--red); font-weight:700;">Responda e verifique todas as ${l.quiz.length} perguntas antes de finalizar (você respondeu ${answered}).</span>`;
+    return;
+  }
+  const correctCount = Object.values(ls.quizAnswers).filter(Boolean).length;
+  ls.score = correctCount;
+  ls.total = l.quiz.length;
+  ls.done = true;
+  saveState();
+  const pct = Math.round((correctCount/l.quiz.length)*100);
+  const badgeClass = pct>=80?"mastery-high":pct>=50?"mastery-mid":"mastery-low";
+  document.getElementById(`quiz-result-${lessonId}`).innerHTML =
+    `Nota da aula: <span class="quiz-score-badge ${badgeClass}" style="background:var(--${pct>=80?'green':pct>=50?'amber':'red'}-light); color:var(--${pct>=80?'green':pct>=50?'amber':'red'});">${correctCount}/${l.quiz.length} (${pct}%)</span> · Aula marcada como concluída ✓`;
+  renderSidebar(lessonId);
+  updateTopbar();
+}
+
+function showExistingScore(lessonId){
+  const ls = getLessonState(lessonId);
+  if(ls.score !== null){
+    const pct = Math.round((ls.score/ls.total)*100);
+    const badgeClass = pct>=80?"mastery-high":pct>=50?"mastery-mid":"mastery-low";
+    document.getElementById(`quiz-result-${lessonId}`).innerHTML =
+      `Última nota: <span class="quiz-score-badge ${badgeClass}" style="background:var(--${pct>=80?'green':pct>=50?'amber':'red'}-light); color:var(--${pct>=80?'green':pct>=50?'amber':'red'});">${ls.score}/${ls.total} (${pct}%)</span>`;
+  }
+}
+
+/* =========================================================================
+   PROVA FINAL
+   ========================================================================= */
+function renderExam(){
+  currentLessonId = null;
+  const prevResult = state.exam;
+  let qHtml = EXAM.map((q,i) => renderExamQuestion(q,i)).join("");
+  document.getElementById("content").innerHTML = `
+    <div class="crumb">Avaliação final</div>
+    <h1 class="lesson-title-h">📝 Prova Final — Fair Play Financeiro</h1>
+    <div class="card">
+      <p>${EXAM.length} questões cobrindo os cinco módulos do curso. Responda todas, depois clique em <strong>Corrigir prova</strong> para ver sua nota e a lista exata de aulas para revisar em cada questão que você errar.</p>
+    </div>
+    <div id="exam-questions">${qHtml}</div>
+    <div class="card" style="text-align:center;">
+      <button class="btn" style="padding:12px 28px; font-size:15px;" onclick="gradeExam()">Corrigir prova</button>
+    </div>
+    <div id="exam-report"></div>
+  `;
+  renderSidebar(null);
+  updateTopbar();
+  if(prevResult) renderExamReport(prevResult, true);
+}
+
+function renderExamQuestion(q, idx){
+  const qid = "exam-" + idx;
+  if(q.type === "mc"){
+    let opts = q.options.map((opt,oi) => `
+      <label class="q-option" id="opt-${qid}-${oi}">
+        <input type="radio" name="q-${qid}" value="${oi}">
+        ${opt}
+      </label>`).join("");
+    return `<div class="quiz-q" id="quizq-${qid}">
+      <div class="q-num">Questão ${idx+1} de ${EXAM.length}</div>
+      <div class="q-text">${q.q}</div>
+      <div class="q-options">${opts}</div>
+    </div>`;
+  } else {
+    return `<div class="quiz-q q-short" id="quizq-${qid}">
+      <div class="q-num">Questão ${idx+1} de ${EXAM.length} · Resposta curta</div>
+      <div class="q-text">${q.q}</div>
+      <input type="text" id="input-${qid}" placeholder="Digite sua resposta…">
+    </div>`;
+  }
+}
+
+function gradeExam(){
+  let correct = 0;
+  const missedLessonIds = new Set();
+  const shortAnswerIdxs = [];
+  EXAM.forEach((q, idx) => {
+    const qid = "exam-" + idx;
+    const qEl = document.getElementById(`quizq-${qid}`);
+    if(q.type === "mc"){
+      const chosen = document.querySelector(`input[name="q-${qid}"]:checked`);
+      const chosenIdx = chosen ? parseInt(chosen.value,10) : -1;
+      const isCorrect = chosenIdx === q.correct;
+      q.options.forEach((opt,oi)=>{
+        const el = document.getElementById(`opt-${qid}-${oi}`);
+        el.classList.remove("correct-ans","wrong-ans");
+        if(oi === q.correct) el.classList.add("correct-ans");
+        else if(oi === chosenIdx) el.classList.add("wrong-ans");
+      });
+      if(isCorrect) correct++; else missedLessonIds.add(q.lessonId);
+    } else {
+      // resposta curta: mostramos o gabarito e pedimos autoavaliação inline
+      shortAnswerIdxs.push(idx);
+      const input = document.getElementById(`input-${qid}`);
+      if(input){
+        input.disabled = true;
+        const box = document.createElement("div");
+        box.className = "reveal-box show";
+        box.innerHTML = `<strong>Resposta modelo:</strong> ${q.accept}
+          <div class="self-check" style="margin-top:10px;">
+            <button onclick="selfGradeExam(${idx}, true, this)">Eu acertei ✓</button>
+            <button onclick="selfGradeExam(${idx}, false, this)">Eu errei ✗</button>
+          </div>`;
+        qEl.appendChild(box);
+      }
+    }
+  });
+  state.exam = {
+    correct, total: EXAM.length, missed: Array.from(missedLessonIds),
+    pendingShort: shortAnswerIdxs, date: new Date().toISOString()
+  };
+  saveState();
+  if(shortAnswerIdxs.length === 0){
+    renderExamReport(state.exam, false);
+  } else {
+    document.getElementById("exam-report").innerHTML =
+      `<div class="card"><p>Avalie suas respostas curtas acima (clique em "Eu acertei" ou "Eu errei") e depois clique em <strong>Ver nota final</strong>.</p>
+      <button class="btn" onclick="finalizeExamReport()">Ver nota final</button></div>`;
+  }
+}
+
+function selfGradeExam(idx, correct, btn){
+  const q = EXAM[idx];
+  if(correct){ state.exam.correct++; }
+  else { state.exam.missed.push(q.lessonId); }
+  state.exam.pendingShort = state.exam.pendingShort.filter(i => i !== idx);
+  saveState();
+  const parent = btn.parentElement;
+  parent.querySelectorAll("button").forEach(b => b.classList.remove("sel-correct","sel-wrong"));
+  btn.classList.add(correct ? "sel-correct" : "sel-wrong");
+}
+
+function finalizeExamReport(){
+  renderExamReport(state.exam, false);
+}
+
+function renderExamReport(result, isReplay){
+  const pct = Math.round((result.correct/result.total)*100);
+  const uniqueLessons = Array.from(new Set(result.missed));
+  let reviewHtml = "";
+  if(uniqueLessons.length){
+    reviewHtml = `<div class="review-list">
+      <h3>📚 Aulas para revisar</h3>
+      <ul>${uniqueLessons.map(id => {
+        const l = LESSON_BY_ID[id];
+        return l ? `<li><a href="#" onclick="navigate('${id}'); return false;">${l.moduleTitle} — ${l.title}</a></li>` : "";
+      }).join("")}</ul>
+    </div>`;
+  } else {
+    reviewHtml = `<div class="review-list ok">
+      <h3>🎉 Nenhuma aula pendente de revisão — gabarito completo!</h3>
+    </div>`;
+  }
+  document.getElementById("exam-report").innerHTML = `
+    <div class="exam-summary">
+      <div class="exam-stat"><div class="num">${result.correct}/${result.total}</div><div class="lbl">Acertos</div></div>
+      <div class="exam-stat"><div class="num">${pct}%</div><div class="lbl">Nota</div></div>
+      <div class="exam-stat"><div class="num">${uniqueLessons.length}</div><div class="lbl">Aulas a revisar</div></div>
+    </div>
+    ${reviewHtml}
+  `;
+}
+
+/* =========================================================================
+   ROTEAMENTO
+   ========================================================================= */
+function navigate(id){
+  location.hash = id;
+}
+function router(){
+  const hash = location.hash.replace(/^#/, "");
+  if(hash === "exam") renderExam();
+  else if(hash === "" ) renderHome();
+  else if(LESSON_BY_ID[hash]) renderLesson(hash);
+  else renderHome();
+  window.scrollTo(0,0);
+}
+window.addEventListener("hashchange", router);
+router();
+</script>
+</body>
+</html>
